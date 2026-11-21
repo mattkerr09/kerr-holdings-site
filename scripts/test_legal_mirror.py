@@ -36,6 +36,22 @@ HASHES = {
     "outlier-terms.html": "caea72ef8361baea109d26343dc707acfda96cc2c718d2bb87a2f1a4a28bfaca",
     "read-at.txt": "5896384a4043850987a238f917e5ef44a602273c894052bf340295428326ab7e",
 }
+# 21 Nov 2026, RULES 72: these three product pages changed only facts (prices, a name) and were read again.
+EVIDENCE_21 = ROOT / "data/legal-sources-2026-11-21"
+HASHES_21 = {
+    "checkengine-refunds.html": "b846b23339a64a6f7a231b629eccce15f9d639fb5eb0b9d771c6f40785f37e0f",
+    "checkengine-terms.html": "eca705189f4e68dbdc721c1a95b56c60bee12d7e6b3def3976cd7e3e425bbeb6",
+    "outlier-terms.html": "3b9a107b5d111f88830589ec6993c188d6d9d42553814f9c077913ee112f38d0",
+    "read-at.txt": "78e2d68b9ea5f8114a5f7e295afca894422ab322fe00a60dae09fd6636ba7e85",
+}
+WINDOWS = {
+    EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
+    EVIDENCE_21: "read between 21 November 2026 at 21:00:26 UTC and 21 November 2026 at 21:00:27 UTC",
+}
+
+
+def evidence(filename):
+    return EVIDENCE_21 if filename in HASHES_21 else EVIDENCE
 # Independent domain list: other Kerr sites and worker hosts require nofollow.
 DOMAINS = {
     "crispvideo.app", "outlier.host", "checkengineseo.com", "docketseo.app",
@@ -143,10 +159,11 @@ def assert_words(case, expected, actual, label):
 
 class LegalMirrors(unittest.TestCase):
     def test_evidence_unchanged(self):
-        self.assertEqual({p.name for p in EVIDENCE.iterdir()}, set(HASHES))
-        for filename, digest in HASHES.items():
-            with self.subTest(source=filename):
-                self.assertEqual(hashlib.sha256((EVIDENCE / filename).read_bytes()).hexdigest(), digest)
+        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21)]:
+            self.assertEqual({p.name for p in folder.iterdir()}, set(hashes))
+            for filename, digest in hashes.items():
+                with self.subTest(folder=folder.name, source=filename):
+                    self.assertEqual(hashlib.sha256((folder / filename).read_bytes()).hexdigest(), digest)
 
     def test_words_structure_links_and_provenance(self):
         for slug, filenames in SOURCE_FILES.items():
@@ -155,7 +172,7 @@ class LegalMirrors(unittest.TestCase):
             page_en = page_em = 0
             for filename in filenames:
                 with self.subTest(page=slug, source=filename):
-                    raw = (EVIDENCE / filename).read_text(encoding="utf-8")
+                    raw = (evidence(filename) / filename).read_text(encoding="utf-8")
                     expected = Audit(raw, source=True)
                     actual = Audit(html, filename=filename)
                     assert_words(self, expected.text, actual.text, filename)
@@ -170,7 +187,7 @@ class LegalMirrors(unittest.TestCase):
                     self.assertEqual([a["href"] for a in actual.links], source_links)
                     attribution = Audit(html, filename=filename, attribution=True)
                     self.assertIn("Mirrored from " + source_url, attribution.text)
-                    self.assertIn("read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC", attribution.text)
+                    self.assertIn(WINDOWS[evidence(filename)], attribution.text)
                     self.assertIn("If this copy and the product's own page ever differ, the product's page governs.", attribution.text)
                     self.assertEqual([attrs["datetime"] for tag, attrs in attribution.elements if tag == "time"], [start, end])
                     self.assertLess(html.index('class="source"', html.index(f'data-source="{filename}"')),

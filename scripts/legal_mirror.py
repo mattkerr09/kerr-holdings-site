@@ -14,7 +14,16 @@ from urllib.parse import urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT / "data/legal-sources-2026-11-11"
+DATA = ROOT / "data"
+SOURCES = DATA / "legal-sources-2026-11-11"
+# 21 Nov 2026, RULES 72: a saved copy whose product page has since changed only facts (a price, a name) is read
+# again into its own dated folder. A copy whose newer text also changes a promise (what data is kept, and for how
+# long) keeps its 11 Nov read until that change is approved. Each folder has its own read-at.txt.
+READ_AGAIN = {
+    "outlier-terms.html": DATA / "legal-sources-2026-11-21",
+    "checkengine-terms.html": DATA / "legal-sources-2026-11-21",
+    "checkengine-refunds.html": DATA / "legal-sources-2026-11-21",
+}
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),
@@ -149,7 +158,8 @@ def mirror_node(node, base):
 
 
 def source_info(filename):
-    html = (SOURCES / filename).read_text(encoding="utf-8")
+    folder = READ_AGAIN.get(filename, SOURCES)
+    html = (folder / filename).read_text(encoding="utf-8")
     match = re.fullmatch(
         r"<!-- source: (https://\S+) ; read (\d{4}-\d\d-\d\d) between "
         r"(\S+) and (\S+) ; title: (.*?) -->", html.splitlines()[0],
@@ -157,7 +167,7 @@ def source_info(filename):
     if not match:
         raise ValueError(f"Missing source record: {filename}")
     url, date, start, end, title = match.groups()
-    read_at = (SOURCES / "read-at.txt").read_text(encoding="utf-8").splitlines()
+    read_at = (folder / "read-at.txt").read_text(encoding="utf-8").splitlines()
     if read_at[0] != start or read_at[-1] != end:
         raise ValueError(f"Source window differs from read-at.txt: {filename}")
     if not (start.startswith(date) and end.startswith(date)):

@@ -263,7 +263,8 @@ class LegalFixes(unittest.TestCase):
             if line.startswith("+") and not line.startswith("+++"):
                 self.assertNotRegex(unescape(line), "[\u2013\u2014]")
         # Forward: nothing written since then adds an en or em dash to a page, the stylesheet or llms.txt.
-        result = subprocess.run(["git", "diff", "--unified=0", SHIPPED, "--", "*.html", "*.txt", "*.css"],
+        # data/ holds the saved product pages, kept byte for byte (their dashes are the products' own words).
+        result = subprocess.run(["git", "diff", "--unified=0", SHIPPED, "--", "*.html", "*.txt", "*.css", ":(exclude)data/"],
                                 cwd=ROOT, capture_output=True, text=True, check=True)
         for line in result.stdout.splitlines():
             if line.startswith("+") and not line.startswith("+++"):
