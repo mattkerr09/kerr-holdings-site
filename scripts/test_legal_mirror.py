@@ -49,13 +49,22 @@ HASHES_21 = {
     "outlier-terms.html": "5ae279fbe5c894ab42aa8acb6bed6b2987c433b9d9fadf3297e0c008b2752b7f",
     "read-at.txt": "beef6163d5417fbec9d395fb2c9fd79e994e9dc3ffff4ad199035943b36a3202",
 }
+# 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research and web search), read again on its own (RULES 72).
+EVIDENCE_21B = ROOT / "data/legal-sources-2026-11-21b"
+HASHES_21B = {
+    "outlier-privacy.html": "22224ffdf293861497f6ca2ff65dd431a55d3b536e12de5ce0499459ff5def7e",
+    "read-at.txt": "114907e296e995a2981872173870e44126d2d707103d50d3a1f238f5175ad5a5",
+}
 WINDOWS = {
     EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
     EVIDENCE_21: "read between 21 November 2026 at 21:05:12 UTC and 21 November 2026 at 21:05:14 UTC",
+    EVIDENCE_21B: "read between 21 November 2026 at 22:58:52 UTC and 21 November 2026 at 22:58:53 UTC",
 }
 
 
 def evidence(filename):
+    if filename == "outlier-privacy.html":
+        return EVIDENCE_21B
     return EVIDENCE_21 if filename in HASHES_21 else EVIDENCE
 # Independent domain list: other Kerr sites and worker hosts require nofollow.
 DOMAINS = {
@@ -164,7 +173,7 @@ def assert_words(case, expected, actual, label):
 
 class LegalMirrors(unittest.TestCase):
     def test_evidence_unchanged(self):
-        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21)]:
+        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B)]:
             self.assertEqual({p.name for p in folder.iterdir()}, set(hashes))
             for filename, digest in hashes.items():
                 with self.subTest(folder=folder.name, source=filename):

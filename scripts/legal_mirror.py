@@ -23,10 +23,13 @@ READ_AGAIN = {
     filename: DATA / "legal-sources-2026-11-21"
     for filename in (
         "crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html",
-        "outlier-terms.html", "outlier-privacy.html",
+        "outlier-terms.html",
         "checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html",
     )
 }
+# 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research can search the web with web search off, until 1.11.1018);
+# read again into its own folder (RULES 72: a facts fix copied from the live page, not a new promise).
+READ_AGAIN["outlier-privacy.html"] = DATA / "legal-sources-2026-11-21b"
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),
