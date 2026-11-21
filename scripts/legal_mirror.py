@@ -16,13 +16,16 @@ from urllib.parse import urljoin, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SOURCES = DATA / "legal-sources-2026-11-11"
-# 21 Nov 2026, RULES 72: a saved copy whose product page has since changed only facts (a price, a name) is read
-# again into its own dated folder. A copy whose newer text also changes a promise (what data is kept, and for how
-# long) keeps its 11 Nov read until that change is approved. Each folder has its own read-at.txt.
+# 21 Nov 2026, RULES 72: a saved copy whose product page has changed since its read is read again into a new dated
+# folder, with its own read-at.txt. The mirrors only copy policies already live on each product's own site, so a
+# newer read is not a new promise (CEO, 21 Nov). Every document is now from the 21 Nov read.
 READ_AGAIN = {
-    "outlier-terms.html": DATA / "legal-sources-2026-11-21",
-    "checkengine-terms.html": DATA / "legal-sources-2026-11-21",
-    "checkengine-refunds.html": DATA / "legal-sources-2026-11-21",
+    filename: DATA / "legal-sources-2026-11-21"
+    for filename in (
+        "crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html",
+        "outlier-terms.html", "outlier-privacy.html",
+        "checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html",
+    )
 }
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {

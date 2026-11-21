@@ -36,17 +36,22 @@ HASHES = {
     "outlier-terms.html": "caea72ef8361baea109d26343dc707acfda96cc2c718d2bb87a2f1a4a28bfaca",
     "read-at.txt": "5896384a4043850987a238f917e5ef44a602273c894052bf340295428326ab7e",
 }
-# 21 Nov 2026, RULES 72: these three product pages changed only facts (prices, a name) and were read again.
+# 21 Nov 2026, RULES 72: every mirrored document was read again (the 11 Nov copies stay as evidence).
 EVIDENCE_21 = ROOT / "data/legal-sources-2026-11-21"
 HASHES_21 = {
-    "checkengine-refunds.html": "b846b23339a64a6f7a231b629eccce15f9d639fb5eb0b9d771c6f40785f37e0f",
-    "checkengine-terms.html": "eca705189f4e68dbdc721c1a95b56c60bee12d7e6b3def3976cd7e3e425bbeb6",
-    "outlier-terms.html": "3b9a107b5d111f88830589ec6993c188d6d9d42553814f9c077913ee112f38d0",
-    "read-at.txt": "78e2d68b9ea5f8114a5f7e295afca894422ab322fe00a60dae09fd6636ba7e85",
+    "checkengine-privacy.html": "53e8c04f99475c02778505ceaf1461f3d5ffa1cffc334f9b77ac9bf43dbddb30",
+    "checkengine-refunds.html": "23fef2f7994e7b1cac9d7b268893fabb6ae5162b9aa4abe3ef3170eb7b49cc8b",
+    "checkengine-terms.html": "519d2c8bad9bde5d76b4f80d3224c15ff8ea1a315c2b8c7e68e1cbdd269aadfd",
+    "crisp-privacy.html": "861a60ed8199955828cecb08ba38b9ad142bffd714a3c9b01ecff4f4e6ec4cbe",
+    "crisp-refunds.html": "26d5abfd56d911a9cab80ec1f5ddbaf52280184b3a5f55c5e82043c5089a044f",
+    "crisp-terms.html": "cb813c1c9fc6eb41043207bb1f1538607a907f88e9ab8e747d4161e4c4e5b520",
+    "outlier-privacy.html": "6f3651b96986195ec963208c52d441f769858667aa7f37745e8364723d8f494f",
+    "outlier-terms.html": "5ae279fbe5c894ab42aa8acb6bed6b2987c433b9d9fadf3297e0c008b2752b7f",
+    "read-at.txt": "beef6163d5417fbec9d395fb2c9fd79e994e9dc3ffff4ad199035943b36a3202",
 }
 WINDOWS = {
     EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
-    EVIDENCE_21: "read between 21 November 2026 at 21:00:26 UTC and 21 November 2026 at 21:00:27 UTC",
+    EVIDENCE_21: "read between 21 November 2026 at 21:05:12 UTC and 21 November 2026 at 21:05:14 UTC",
 }
 
 

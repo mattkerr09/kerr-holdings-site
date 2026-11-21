@@ -76,7 +76,7 @@
 </section>
 <div class="wrap doc">
 <section data-source="outlier-terms.html">
-<p class="source">Mirrored from <a href="https://outlier.host/terms.html" rel="nofollow">https://outlier.host/terms.html</a>, read between <time datetime="2026-11-21T21:00:26Z">21 November 2026 at 21:00:26 UTC</time> and <time datetime="2026-11-21T21:00:27Z">21 November 2026 at 21:00:27 UTC</time>. If this copy and the product's own page ever differ, the product's page governs.</p>
+<p class="source">Mirrored from <a href="https://outlier.host/terms.html" rel="nofollow">https://outlier.host/terms.html</a>, read between <time datetime="2026-11-21T21:05:12Z">21 November 2026 at 21:05:12 UTC</time> and <time datetime="2026-11-21T21:05:14Z">21 November 2026 at 21:05:14 UTC</time>. If this copy and the product's own page ever differ, the product's page governs.</p>
 <div class="mirrored-text">
 
   
@@ -141,13 +141,14 @@
 </div>
 </section>
 <section data-source="outlier-privacy.html">
-<p class="source">Mirrored from <a href="https://outlier.host/privacy.html" rel="nofollow">https://outlier.host/privacy.html</a>, read between <time datetime="2026-11-11T13:59:48Z">11 November 2026 at 13:59:48 UTC</time> and <time datetime="2026-11-11T14:00:17Z">11 November 2026 at 14:00:17 UTC</time>. If this copy and the product's own page ever differ, the product's page governs.</p>
+<p class="source">Mirrored from <a href="https://outlier.host/privacy.html" rel="nofollow">https://outlier.host/privacy.html</a>, read between <time datetime="2026-11-21T21:05:12Z">21 November 2026 at 21:05:12 UTC</time> and <time datetime="2026-11-21T21:05:14Z">21 November 2026 at 21:05:14 UTC</time>. If this copy and the product's own page ever differ, the product's page governs.</p>
 <div class="mirrored-text">
 
   
     
     <h2>Privacy Policy</h2>
-    <p>Last updated: 2026-11-09 · Kerr &amp; Company LLC, Grand Rapids, MI</p>
+    <p>Last updated: 2026-11-20 · Kerr &amp; Company LLC, Grand Rapids, MI</p>
+    <p>Changed 2026-11-20: added “The monthly update”, the new one-email-a-month list on the home page, which replaces the “new models worth running” form. People already on that list stay on it. Nothing in the app changed.</p>
     <p>Changed 2026-11-07: on 7 November 2026 we found that Cloudflare, which serves this site, was also adding its own cookieless Web Analytics script to every page. It is off: on 9 November we checked the pages from a browser and none of them loads it any more. Plausible is our only analytics.</p>
     <p>Changed 2026-11-07: added “Will It Run (mcp.outlier.host)”, the read-only helper that Claude, ChatGPT and other AI assistants can use to check whether a model fits a Mac. Nothing in the app changed.</p>
     <p>Changed 2026-11-07: from 24 August to 7 November 2026, when someone bought Outlier, our sales system sent Meta (Facebook) the price and a one-way coded copy of the buyer’s email address (a SHA-256 hash), so Meta could count the sale for ads. We switched it off on 7 November. Nothing about a purchase goes to Meta now.</p>
@@ -174,9 +175,9 @@
     <p>Three checks run on their own: the app update check, the license re-check, and the price check when you open an upgrade window. Each is described below, with exactly what it sends. Everything else on this list happens only when you use that feature.</p>
     <ul>
       <li><strong>The “Ask a question” box on this site, if you type into it:</strong> a cloud AI model answers it (Llama 3.3 70B, run on Cloudflare Workers AI), working from the page’s published prices and terms. Your question goes to Cloudflare to be answered; our worker keeps no copy of it. The box belongs to the website: the desktop app has no such box and never sends your chats there.</li>
-      <li><strong>The mailing list, if you type an address into a form on outlier.host</strong>: most
-      pages here carry a “new models worth running” form. It sends nothing on page load; it posts once, when you
-      press the button. What is stored is the address you typed and which of our sites you sent it from, on our own Cloudflare
+      <li><strong>The “new models worth running” list</strong>: until 20 November 2026 the home page carried
+      a “new models worth running” form, and the people who signed up then stay on that list with its promise. It sent
+      nothing on page load; it posted once, when you pressed the button. What is stored is the address you typed and which of our sites you sent it from, on our own Cloudflare
       Worker and D1 database at <code>kerr-subscribe.kerrco.workers.dev</code>: not a marketing SaaS, because
       dropping one of those onto a site that sells “nothing leaves your machine” would make the claim false in
       order to collect an email address. <strong>No IP address, no user agent, no referer, no fingerprint.</strong> That
@@ -186,6 +187,7 @@
       address given on another of our products is a separate row, and leaving one does not leave the other.
       Every email carries a one-click unsubscribe. The desktop app never sends this; there is no mailing-list code in the
       app at all.</li>
+      <li><strong>The monthly update.</strong> If you type your email address into “Get one short update a month” and press the button, it goes to kerr-subscribe.kerrco.workers.dev, a server we run on Cloudflare, and is kept in our own database there. We keep four things: the address, which of our sites you used, the day you signed up and the day you confirmed. We don’t keep your IP address or anything about your browser. We use it for one thing: to send you one short email a month about Outlier, and only after you confirm. Before the first one we send you a single email with a link to confirm. If you don’t confirm, you get nothing else, and the address is deleted 90 days after you signed up. The emails carry no tracking pixel, and their links aren’t tracked. We don’t sell or share the list, and it never goes to an advertising network. To leave, use the unsubscribe link in any email; one click deletes your address. To delete it at any time, with or without an email from us, enter it at <a href="https://kerr-subscribe.kerrco.workers.dev/unsubscribe" rel="nofollow">kerr-subscribe.kerrco.workers.dev/unsubscribe</a> or write to <a href="mailto:matt@outlier.host">matt@outlier.host</a>. Otherwise we keep it until you leave. There’s no box to tick: pressing the button is the sign-up.</li>
       <li><strong>Model downloads from HuggingFace</strong>: when you activate a tier for the first time, the weights download from HuggingFace: Nano, Lite, Quick and Core from <a href="https://huggingface.co/Outlier-Ai" target="_blank" rel="noopener noreferrer">huggingface.co/Outlier-Ai</a>, Outlier's own repositories, and Plus and Vision 3.8 from public mlx-community repositories (community conversions of Qwen's models). HuggingFace sees your IP and which repo you fetched. No prompts, no chats, no model output is sent. After the download, the model runs locally forever.</li>
       <li><strong>Cloud API providers (OpenAI / Anthropic / OpenAI-compatible)</strong>: only when you explicitly switch to a cloud model in the picker AND provide your own API key. Your prompts and conversation history are sent to that provider per their terms. Your API key is stored locally; we never see it.</li>
       <li><strong>Anything you connect yourself</strong>: an MCP server, a Google Custom Search key, a chat you import from a Gist link: each one receives the requests that feature makes. None of them is set up by default.</li>
@@ -193,14 +195,14 @@
       <li><strong>Web search</strong>: only when you toggle 🌐 search on for a turn. Sends your search query (not your full prompt history) to DuckDuckGo, Mojeek, and Wikipedia (and, during Deep Research only, additionally Crossref, OpenAlex, StackExchange, and Hacker News / Algolia). Results are then fed back into the local model.</li>
       <li><strong>App update check</strong>: Outlier periodically polls <a href="https://github.com/Outlier-host/outlier-app-releases/releases/latest/download/latest.json" target="_blank" rel="noopener noreferrer">a public GitHub URL</a> for new release metadata. HTTP GET only. Update payloads are cryptographically signed (minisign) and verified before install.</li>
       <li><strong>The price in an upgrade window</strong>: when you open a window that offers Pro, the app asks <code>kerr-lead-agent.kerrco.workers.dev</code> whether the sale is on, so it can show the right price. The request names the site and nothing else: no license key, no device id, nothing you typed. It is never sent on a timer.</li>
-      <li><strong>Founders / Pro license activation</strong>: when you paste your license key into Settings → license, the key is sent to the vendor that issued it: <code>live.dodopayments.com</code> for keys bought now, or <code>api.polar.sh</code> for keys bought before 23 August 2026. The app decides from the key itself and sends it to one vendor only, along with a device name so the seat can be counted against your three activations. After that the app re-checks the key with the same vendor at startup and once a day; if the vendor can't be reached, Pro keeps working.</li>
+      <li><strong>Pro license activation</strong>: when you paste your license key into Settings → license, the key is sent to the vendor that issued it: <code>live.dodopayments.com</code> for keys bought now, or <code>api.polar.sh</code> for keys bought before 23 August 2026. The app decides from the key itself and sends it to one vendor only, along with a device name so the seat can be counted against your three activations. After that the app re-checks the key with the same vendor at startup and once a day; if the vendor can't be reached, Pro keeps working.</li>
     </ul>
     <p>The in-app Privacy Ledger (Settings → Privacy → Privacy ledger) lists the app’s built-in destinations, the license check and the upgrade-window price check included (from version 1.11.866). It is kept by hand from the app’s own network calls, and a test checks it against the hosts the app’s code actually contacts.</p>
 
     <h3>What Outlier does NOT do</h3>
     <ul>
       <li>No inference telemetry. We do not log your prompts, model outputs, or which questions you ask.</li>
-      <li>No analytics SDK in the desktop app. (The marketing site at outlier.host runs scripts from other hosts, and this is the whole list: Plausible, which sets no cookies and stores no IP addresses; our own affiliate-referral script, served from a Kerr &amp; Company worker, which only reads a partner code off the link you arrived by; our own mailing-list form script, from the same kind of worker, which sends nothing unless you type an address into a form (described above); our own sale banner script, from a Kerr &amp; Company worker, on every page: it checks whether the sale is still on and remembers in your browser's local storage (key <code>kc-founding-dismissed</code>) that you closed it; and, on the home page only, our own assistant widget, from the same worker, which sends only the messages you type into it; and, added by Cloudflare (which serves this site) rather than by us, Cloudflare’s cookieless Web Analytics script, which was on until 9 November 2026 and is now off. None of them are in the app. </li>
+      <li>No analytics SDK in the desktop app. (The marketing site at outlier.host runs scripts from other hosts, and this is the whole list: Plausible, which sets no cookies and stores no IP addresses; our own affiliate-referral script, served from a Kerr &amp; Company worker, which only reads a partner code off the link you arrived by; our own mailing-list form script, from the same kind of worker, which sends nothing unless you type an address into a form (described above); our own sale banner script, from a Kerr &amp; Company worker, on every page: it checks whether the sale is still on and remembers in your browser's local storage that you closed it; and, on the home page only, our own assistant widget, from the same worker, which sends only the messages you type into it; and, added by Cloudflare (which serves this site) rather than by us, Cloudflare’s cookieless Web Analytics script, which was on until 9 November 2026 and is now off. None of them are in the app. </li>
       
       
       
@@ -240,7 +242,7 @@
     <p><strong>Your choices.</strong> There is nothing of yours to delete. To stop, remove Will It Run from your assistant’s connectors. Questions: matt@outlier.host.</p>
 
     <h3>Payments</h3>
-      <p>Paid tiers (Pro, the Outlier Lifetime Licence $49) are processed by <a href="https://dodopayments.com" target="_blank" rel="noopener noreferrer">Dodo Payments</a>, which handles payment, licence issuance and the customer portal. Purchases made before 23 August 2026 were processed by <a href="https://polar.sh" target="_blank" rel="noopener noreferrer">Polar</a> and those licences remain valid. We never see your card details.</p>
+      <p>Paid tiers (Pro, the Outlier Lifetime Licence $39) are processed by <a href="https://dodopayments.com" target="_blank" rel="noopener noreferrer">Dodo Payments</a>, which handles payment, licence issuance and the customer portal. Purchases made before 23 August 2026 were processed by <a href="https://polar.sh" target="_blank" rel="noopener noreferrer">Polar</a> and those licences remain valid. We never see your card details.</p>
 
     <h3>Children</h3>
     <p>Outlier is not directed at children under 13.</p>
