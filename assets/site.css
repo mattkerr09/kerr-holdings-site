@@ -1,5 +1,4 @@
-/* kerrandcompanyholdings.com, one stylesheet for the three pages it serves
-   (/, /affiliates/, /404.html).
+/* kerrandcompanyholdings.com, one stylesheet for every page it serves.
 
    FAMILY. builtbykerr.com's warm paper and amber, and the same Kerr & Co.
    sunflower mark, so the two Kerr sites read as one company. The display face
@@ -9,19 +8,19 @@
      ink, ink-2 on paper, card, sink   ops/bin/contrast-gate.py (AA, 4.5:1)
      mark                              ops/bin/favicon-gate.py (icon colour)
    accent-ink is the only amber used for TEXT; mark is for strokes and rules
-   (3.2:1 on sink, fine for a graphic, not for words).
+   (3.2:1 on sink, fine for a graphic, not for words). live is a status dot,
+   never text.
 
    TYPE SCALE. Eight sizes and no others: 12, 14, 16, 17, 20, 26, 36 and the
    h1. ops/bin/type-scale-gate.py fails the homepage above 14 distinct rendered
    sizes, and the cause is always a one-off value picked to sit well beside its
    neighbour. Use a token.
 
-   THE BOOKBREAKER TOUCHES (2026-10-09), borrowed from bookbreaker.bet, in
-   gold: a glow from the top of the hero, a faint drifting dot field behind it,
-   primary buttons with an inset highlight and a glow, product stills that lift
-   with a gold ring on hover, and a frosted header. CSS only; every motion stops
-   under prefers-reduced-motion. glow-top, dot-*, btn-grad, btn-glow and
-   lift-ring are decoration tokens; no text sits on them alone. */
+   21 Nov 2026: the homepage became a company page (portfolio grid, how we
+   operate, company facts, press and contact). The offer strip, the long product
+   blocks, the Built by Kerr band and the affiliate call-out went with it. The
+   hero keeps its glow and slow dot field; every motion stops under
+   prefers-reduced-motion. */
 
 :root{
   color-scheme:light;
@@ -43,6 +42,7 @@
   --btn-glow:0 10px 30px -12px rgba(168,116,28,.55);
   --lift-ring:0 0 0 1px rgba(168,116,28,.16),0 30px 80px -30px rgba(168,116,28,.42);
   --shadow:0 1px 2px rgba(23,19,12,.06),0 22px 44px -24px rgba(23,19,12,.32);
+  --live:#2F7D4F;
   --sun:none; --moon:block;
 
   --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Charter,Georgia,Cambria,serif;
@@ -78,6 +78,7 @@
     --btn-glow:0 10px 34px -10px rgba(240,181,69,.45);
     --lift-ring:0 0 0 1px rgba(240,181,69,.18),0 30px 80px -30px rgba(240,181,69,.35);
     --shadow:0 1px 2px rgba(0,0,0,.5),0 22px 44px -24px rgba(0,0,0,.8);
+    --live:#5BC28A;
     --sun:block; --moon:none;
   }
 }
@@ -95,6 +96,7 @@
   --btn-glow:0 10px 34px -10px rgba(240,181,69,.45);
   --lift-ring:0 0 0 1px rgba(240,181,69,.18),0 30px 80px -30px rgba(240,181,69,.35);
   --shadow:0 1px 2px rgba(0,0,0,.5),0 22px 44px -24px rgba(0,0,0,.8);
+  --live:#5BC28A;
   --sun:block; --moon:none;
 }
 
@@ -151,15 +153,6 @@ ul{margin:0}
 .btn .arr{transition:transform .15s}
 .btn:hover .arr{transform:translateX(2px)}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem}
-
-/* ── founding offer strip (every page) ────────────────────────────────── */
-.offer{background:var(--band);color:var(--band-ink);font-size:var(--fs-sm);
-  border-bottom:1px solid var(--band-rule)}
-.offer a{display:block;min-height:2.5rem;padding:.55rem var(--gutter);text-align:center;
-  line-height:1.45;text-decoration:none}
-.offer strong{color:var(--band-mark);font-weight:600}
-.offer a:hover .offer-text{text-decoration:underline;text-decoration-color:var(--band-mark)}
-.offer a:focus-visible{outline-color:var(--band-mark);outline-offset:-3px}
 
 /* ── header ───────────────────────────────────────────────────────────── */
 .site-header{position:sticky;top:0;z-index:30;background:var(--paper);
@@ -238,18 +231,23 @@ ul{margin:0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;align-items:center}
 .hero h1{max-width:17ch}
 .lead{max-width:36rem;margin:1.5rem 0 2rem;font-size:var(--fs-lg);line-height:1.55;color:var(--ink-2)}
-.facts{list-style:none;padding:0;margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;
-  font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink-2)}
-.facts li{display:flex;align-items:center;gap:.5rem}
-.facts li::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--mark)}
-.hero-art{display:none}
 @media (min-width:60rem){
-  .hero-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3rem}
-  .hero-art{display:block;justify-self:end;width:min(100%,25rem);aspect-ratio:1;color:var(--mark)}
-  .hero-art svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:.7;
-    stroke-linejoin:round}
+  .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4rem}
 }
+/* At a glance: the company's numbers, read from the portfolio below. */
+.glance{padding:1.4rem 1.5rem .6rem;border:1px solid var(--rule-2);border-radius:14px;
+  background:var(--card);box-shadow:var(--shadow)}
+.glance-head{display:flex;align-items:center;gap:.7rem;padding-bottom:1rem;border-bottom:1px solid var(--rule-2)}
+.glance-head svg{flex:none;width:2.25rem;height:2.25rem;color:var(--mark);fill:none;stroke:currentColor;
+  stroke-width:3.6;stroke-linejoin:round}
+.glance-head p{margin:0;font-family:var(--mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent-ink)}
+.glance dl{margin:0}
+.glance dl > div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.glance dl > div:last-child{border-bottom:0}
+.glance dt{font-size:var(--fs-sm);color:var(--ink-2)}
+.glance dd{margin:0;font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;text-align:right}
 
 /* ── sections ─────────────────────────────────────────────────────────── */
 .section{padding-block:clamp(4rem,9vw,7rem)}
@@ -257,64 +255,60 @@ ul{margin:0}
 .section-head p:not(.eyebrow){margin:1.1rem 0 0;color:var(--ink-2)}
 .rule-top{border-top:1px solid var(--rule)}
 
-/* ── products ─────────────────────────────────────────────────────────── */
-/* The product cards are text only. The dated stills of each homepage showed
-   old prices and operating-system floors and were removed on 2026-11-04. */
-.product{display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem;align-items:center}
-.product + .product{margin-top:clamp(4rem,9vw,7rem)}
-.product-body{max-width:46rem}
-.product-no{margin:0 0 .6rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent-ink)}
-.product h3{font-size:var(--fs-2xl)}
-.product-what{margin:.6rem 0 1.5rem;font-size:var(--fs-lg);line-height:1.45;color:var(--ink-2)}
-.spec{margin:0 0 1.75rem;border-top:1px solid var(--rule-2)}
-.spec > div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;
-  padding:.8rem 0;border-bottom:1px solid var(--rule)}
-.spec dt{padding-top:.2rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.08em;
-  text-transform:uppercase;color:var(--ink-2)}
-.spec dd{margin:0}
-.spec .price{font-family:var(--serif);font-size:var(--fs-xl);font-weight:600;line-height:1.2}
-.spec .price-note{display:block;color:var(--ink-2)}
-.code{display:inline-block;padding:.05rem .45rem;border:1px dashed var(--mark);border-radius:5px;
-  background:var(--card);color:var(--ink);letter-spacing:.04em;white-space:nowrap}
-@media (max-width:30rem){
-  .spec > div{grid-template-columns:minmax(0,1fr);gap:.2rem}
-}
-.licence-note{display:grid;gap:.5rem 2rem;margin-top:clamp(3.5rem,8vw,6rem);padding:1.5rem 1.75rem;
-  border:1px solid var(--rule-2);border-radius:var(--radius);background:var(--card)}
-.licence-note p{margin:0;color:var(--ink-2)}
-/* The heading sits alone on the left and EVERY other line stays in the text column. With only grid-template-columns, a
-   third paragraph (the pay-in-four line, 0fc12e4) wrapped into the auto-sized left column, stretched it to its own width
-   and squeezed the text into a one-word strip (Matthew's screenshot, 2026-10-02). */
-@media (min-width:52rem){.licence-note{grid-template-columns:auto minmax(0,1fr);align-items:baseline}
-  .licence-note p:not(:first-child){grid-column:2}}
+/* ── portfolio ────────────────────────────────────────────────────────── */
+.group-label{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  margin:0 0 1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule-2);
+  font-family:var(--mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink)}
+.group-label + .port-grid{margin-bottom:0}
+.port-note + .group-label,.port-grid + .group-label{margin-top:clamp(3rem,6vw,4.5rem)}
+.group-count{font-weight:500;color:var(--ink-2)}
+.port-grid{list-style:none;padding:0;margin:0;display:grid;gap:1rem;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+@media (min-width:44rem){.port-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.port-card{display:flex;flex-direction:column;gap:.85rem;padding:1.5rem;border:1px solid var(--rule-2);
+  border-radius:var(--radius);background:var(--card);transition:border-color .2s,box-shadow .2s,transform .2s}
+.port-card:hover{border-color:var(--mark);box-shadow:var(--lift-ring)}
+@media (prefers-reduced-motion:no-preference){.port-card:hover{transform:translateY(-2px)}}
+.port-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.port-icon{flex:none;width:3rem;height:3rem;border-radius:11px;box-shadow:0 0 0 1px var(--rule)}
+.status{display:inline-flex;align-items:center;gap:.5rem;margin:0;text-align:right;
+  font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.status::before{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--live)}
+.status.dev::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mark)}
+.port-card h4{margin:.15rem 0 0;font-family:var(--serif);font-size:var(--fs-xl);font-weight:600;
+  line-height:1.15;letter-spacing:-.01em}
+.port-what{margin:0;color:var(--ink-2)}
+.port-price{margin:0;padding:.65rem .8rem;border-radius:8px;background:var(--sink);
+  font-size:var(--fs-sm);font-weight:600;color:var(--ink)}
+.port-req{margin:0;font-size:var(--fs-sm);color:var(--ink-2)}
+.port-link{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;min-height:2.75rem;
+  margin-top:auto;font-weight:600;color:var(--ink);text-decoration:none}
+.port-link:hover{text-decoration:underline;text-decoration-color:var(--mark)}
+.port-link .arr{transition:transform .15s}
+.port-link:hover .arr{transform:translateX(2px)}
+.port-note{max-width:46rem;margin:1.25rem 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
+.dev-grid{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.dev-grid li{display:flex;gap:1rem;align-items:flex-start;padding:1.15rem 1.25rem;background:var(--card)}
+.dev-grid h4{margin:0;font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;line-height:1.25}
+.dev-grid p{margin:.2rem 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
+.mono{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9px;
+  border:1px solid var(--rule-2);background:var(--sink);color:var(--accent-ink);
+  font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;line-height:1}
 
-/* ── Built by Kerr band ───────────────────────────────────────────────── */
-.band{background:var(--band);color:var(--band-ink);border-block:1px solid var(--band-rule)}
-.band .eyebrow{color:var(--band-mark)}
-.band p{color:var(--band-ink-2)}
-.band strong{color:var(--band-ink)}
-.band a:focus-visible{outline-color:var(--band-mark)}
-.band-grid{display:grid;gap:2.5rem}
-@media (min-width:60rem){.band-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-  gap:4.5rem;align-items:center}}
-.band .lead{color:var(--band-ink)}
-.services{list-style:none;padding:0;border-top:1px solid var(--band-rule)}
-.services li{display:flex;align-items:baseline;gap:1.1rem;padding:1.05rem 0;
-  border-bottom:1px solid var(--band-rule);font-family:var(--serif);font-size:var(--fs-xl);
-  line-height:1.2}
-.services span{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.1em;color:var(--band-mark)}
-.btn-amber{background:var(--band-mark);border-color:var(--band-mark);color:#17130C;
-  background-image:linear-gradient(180deg,#F6C566 0%,#F0B545 55%,#E6A834 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 34px -10px rgba(240,181,69,.45)}
-.btn-amber:hover{background:var(--band-ink);border-color:var(--band-ink);color:#17130C}
-
-/* ── affiliate call-out ───────────────────────────────────────────────── */
-.cta{display:grid;gap:1.5rem;padding:clamp(1.75rem,4vw,3rem);border:1px solid var(--rule-2);
-  border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
-.cta h2{font-size:var(--fs-xl)}
-.cta p:not(.eyebrow){margin:.75rem 0 0;max-width:40rem;color:var(--ink-2)}
-@media (min-width:52rem){.cta{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3rem}}
+/* ── how we operate ───────────────────────────────────────────────────── */
+.operate{border-top:1px solid var(--rule)}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:1px;background:var(--rule-2);
+  border:1px solid var(--rule-2);border-radius:var(--radius);overflow:hidden}
+@media (min-width:40rem){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64rem){.rules{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rules li{padding:1.75rem 1.5rem;background:var(--card)}
+.rule-icon{width:1.75rem;height:1.75rem;color:var(--mark);fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.rules h3{margin:1.1rem 0 .6rem;font-size:var(--fs-xl)}
+.rules p{margin:0;color:var(--ink-2)}
 
 /* ── company & legal ──────────────────────────────────────────────────── */
 .company{background:var(--sink);border-block:1px solid var(--rule)}
@@ -352,14 +346,24 @@ ul{margin:0}
 .pubs .docs a,.pubs .name{display:inline-block;padding-block:.2rem}
 .pubs .price{display:block;font-family:var(--mono);font-size:var(--fs-sm);color:var(--ink)}
 
-/* ── contact ──────────────────────────────────────────────────────────── */
-.contact-grid{display:grid;gap:1.5rem}
-@media (min-width:52rem){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:end}}
+/* ── press and contact ─────────────────────────────────────────────────── */
+.press-grid{display:grid;gap:3.5rem}
+@media (min-width:60rem){.press-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem}}
+.press-grid > div{min-width:0}
+.press-intro{color:var(--ink-2);margin-top:1.1rem}
+.boiler{margin:1.25rem 0;padding:1.2rem 1.4rem;border-left:3px solid var(--mark);border-radius:0 8px 8px 0;
+  background:var(--card)}
+.boiler p{margin:0;font-family:var(--serif);font-size:var(--fs-lg);line-height:1.5;color:var(--ink)}
+.asset-list{list-style:none;padding:0;margin-top:1.5rem;border-top:1px solid var(--rule-2)}
+.asset-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;
+  border-bottom:1px solid var(--rule);text-decoration:none}
+.asset-list a:hover{color:var(--accent-ink)}
+.asset-list span{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-2)}
 .email{font-family:var(--serif);font-size:var(--fs-xl);font-weight:600;color:var(--ink);
   overflow-wrap:anywhere;text-decoration-color:var(--mark);text-underline-offset:6px}
-.contact p:not(.eyebrow){color:var(--ink-2)}
 @media (max-width:30rem){.email{font-size:var(--fs-lg)}}
-.contact .email-line{margin-top:1.1rem}
+.email-line{margin:1.1rem 0 1.5rem}
+.contact-list dd{color:var(--ink-2)}
 
 /* ── document pages (affiliates, 404) ─────────────────────────────────── */
 .page-head{padding-block:clamp(3rem,7vw,5rem) clamp(2rem,4vw,3rem);border-bottom:1px solid var(--rule);
@@ -383,29 +387,17 @@ ul{margin:0}
 .foot-brand .brand{margin-bottom:.5rem}
 .foot-brand p{margin:0}
 @media (min-width:52rem){
-  .foot-grid{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr))}
   .foot-brand{grid-column:auto}
 }
-/* Company and Legal share a row on a phone now that there are two of them, so a
-   label that wraps to two lines needs air before the next one. */
+/* The columns share rows on a phone, so a label that wraps to two lines needs
+   air before the next one. */
 @media (max-width:51.99rem){.foot-col li + li{margin-top:.35rem}}
-.foot-col h2,.foot-more h2{margin:0 0 .6rem;font-family:var(--mono);font-size:var(--fs-xs);font-weight:600;
+.foot-col h2{margin:0 0 .6rem;font-family:var(--mono);font-size:var(--fs-xs);font-weight:600;
   letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .foot-col ul{list-style:none;padding:0}
 .foot-col a{display:inline-flex;align-items:center;min-height:2rem;text-decoration:none}
 .foot-col a:hover{color:var(--ink);text-decoration:underline}
-/* More from Kerr & Company: the cross-site block, in the same words on every
-   Kerr site, so it carries every product including AdPlaybook, Bookbreaker and
-   Built by Kerr.
-   It replaced the Products column, which listed four of the five with no
-   description. Plain followed links; 2rem targets like the columns above. */
-.foot-more{padding-block:0 2.25rem}
-.foot-more ul{list-style:none;padding:0;display:grid;gap:.35rem 1.5rem;
-  grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
-.foot-more li{line-height:1.45}
-.foot-more a{display:inline-flex;align-items:center;min-height:2rem;color:var(--ink);
-  font-weight:600;text-decoration:none}
-.foot-more a:hover{text-decoration:underline}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;
   padding-block:1.25rem 2rem;border-top:1px solid var(--rule-2)}
 .foot-base a{display:inline-flex;align-items:center;min-height:1.5rem}
@@ -413,6 +405,6 @@ ul{margin:0}
 .foot-base a{overflow-wrap:anywhere}
 
 @media print{
-  .offer,.site-header,.hero-art,.hero::before,.menu-btn,.theme-toggle{display:none}
+  .site-header,.hero::before,.menu-btn,.theme-toggle{display:none}
   body{background:#fff;color:#000}
 }

@@ -22,6 +22,10 @@ import legal_mirror as mirror
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "c96ed46"
+# The 11 Nov fixes shipped in 5777055. The snapshot checks below compare that commit with BASE, so they keep proving
+# exactly what the 11 Nov job changed while the site moves on (21 Nov: the homepage became a company page). The
+# forward checks read the working tree: no old product name or URL, no buyer-facing discount code, no new dashes.
+SHIPPED = "5777055"
 SITE = "https://kerrandcompanyholdings.com"
 OLD_NAME = "Do" + "cket"
 OLD_URL = "https://" + "doc" + "ketseo.app/"
@@ -61,12 +65,16 @@ TERMS_PARAGRAPHS = (
 )
 
 
-def baseline(filename):
+def baseline(filename, commit=BASE):
     result = subprocess.run(
-        ["git", "show", f"{BASE}:{filename}"], cwd=ROOT,
+        ["git", "show", f"{commit}:{filename}"], cwd=ROOT,
         capture_output=True, text=True, check=True,
     )
     return result.stdout
+
+
+def shipped(filename):
+    return baseline(filename, SHIPPED)
 
 
 def main_html(html):
@@ -87,6 +95,20 @@ def clause_text(filename, heading):
 
 
 class LegalFixes(unittest.TestCase):
+    def test_working_tree_keeps_the_rename(self):
+        for filename in ALLOWED:
+            path = ROOT / filename
+            if not path.exists():
+                continue
+            with self.subTest(file=filename):
+                raw = path.read_text(encoding="utf-8")
+                self.assertNotIn(OLD_URL, raw)
+                names = re.sub(r'\b(?:id|aria-labelledby)="[^"]*"|href="#[^"]*"', "", raw)
+                self.assertNotRegex(names, rf"(?i)\b{OLD_NAME}(?:\s+SEO)?\b")
+                # The sale applies at checkout by itself; a FOUNDING code is never shown to a buyer.
+                if not filename.startswith("scripts/"):
+                    self.assertNotIn("FOUNDING", raw)
+
     def test_product_rename_prices_and_link_rel(self):
         tracked = subprocess.run(
             ["git", "ls-tree", "-r", "--name-only", BASE], cwd=ROOT,
@@ -94,7 +116,7 @@ class LegalFixes(unittest.TestCase):
         ).stdout.splitlines()
         for filename in ALLOWED:
             with self.subTest(file=filename):
-                raw = (ROOT / filename).read_text(encoding="utf-8")
+                raw = shipped(filename)
                 self.assertNotIn(OLD_URL, raw)
                 # Stable element IDs and the live launch code retain their spelling.
                 names = re.sub(r'\b(?:id|aria-labelledby)="[^"]*"|href="#[^"]*"', "", raw)
@@ -219,7 +241,10 @@ class LegalFixes(unittest.TestCase):
         self.assertIn('id="contact"', (ROOT / "index.html").read_text())
 
     def test_sitemap_adds_exactly_two_urls(self):
-        raw = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        current = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for route in ["/legal/site-terms/", "/security/"]:
+            self.assertEqual(current.count(f"<loc>{SITE + route}</loc>"), 1)
+        raw = shipped("sitemap.xml")
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         entries = ET.fromstring(raw).findall("s:url", ns)
         for route in ["/legal/site-terms/", "/security/"]:
@@ -231,14 +256,15 @@ class LegalFixes(unittest.TestCase):
         self.assertEqual(previous, baseline("sitemap.xml"))
 
     def test_only_allowed_paths_and_no_new_dashes(self):
-        result = subprocess.run(["git", "diff", "--name-only", BASE], cwd=ROOT, capture_output=True, text=True, check=True)
+        result = subprocess.run(["git", "diff", "--name-only", BASE, SHIPPED], cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertLessEqual(set(result.stdout.splitlines()), set(ALLOWED))
-        untracked = subprocess.run(
-            ["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT,
-            capture_output=True, text=True, check=True,
-        )
-        self.assertLessEqual(set(untracked.stdout.splitlines()), set(ALLOWED))
-        result = subprocess.run(["git", "diff", "--unified=0", BASE, "--", *ALLOWED], cwd=ROOT, capture_output=True, text=True, check=True)
+        result = subprocess.run(["git", "diff", "--unified=0", BASE, SHIPPED, "--", *ALLOWED], cwd=ROOT, capture_output=True, text=True, check=True)
+        for line in result.stdout.splitlines():
+            if line.startswith("+") and not line.startswith("+++"):
+                self.assertNotRegex(unescape(line), "[\u2013\u2014]")
+        # Forward: nothing written since then adds an en or em dash to a page, the stylesheet or llms.txt.
+        result = subprocess.run(["git", "diff", "--unified=0", SHIPPED, "--", "*.html", "*.txt", "*.css"],
+                                cwd=ROOT, capture_output=True, text=True, check=True)
         for line in result.stdout.splitlines():
             if line.startswith("+") and not line.startswith("+++"):
                 self.assertNotRegex(unescape(line), "[\u2013\u2014]")

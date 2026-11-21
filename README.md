@@ -1,18 +1,20 @@
 # kerrandcompanyholdings.com
 
 The company site of **Kerr & Company LLC**, a Michigan limited liability
-company in Grand Rapids. It says what the company makes (three apps, sold
-once, and the Built by Kerr web studio), and it carries the company record: the
-section a customer, a payment processor or a regulator reads to establish who
-they are dealing with, and to reach the document that governs whichever product
-they bought.
+company in Grand Rapids. ("Holdings" is only the domain; the legal name is
+Kerr & Company LLC.) It says what the company builds and owns (three apps on
+sale, more in development, and the Built by Kerr trading name), and it carries
+the company record: the section a customer, a payment processor or a regulator
+reads to establish who they are dealing with, and to reach the document that
+governs whichever product they bought.
 
 ## What lives where
 
 | path | what it is |
 |---|---|
-| `index.html` | the homepage: hero, the three apps, Built by Kerr, the affiliate call-out, and **Company & legal** (`#company`), which holds the record, *What it publishes*, *How purchases are processed* and *A note on the software* |
-| `affiliates/index.html` | the affiliate programme page. Policy from `~/ops/playbook/PLAYBOOK.md` Part 2 item 3, prices only from `~/ops/launch/dodo-facts.json` |
+| `index.html` | the homepage (rebuilt 21 Nov 2026 as a company page): hero with an at-a-glance card, the **portfolio** (`#portfolio`; on sale `#products`, in development `#in-development`), **how we operate** (`#operate`), **company facts** (`#company`: the record, *What it publishes*, *How purchases are processed*, *A note on the software*), **press** (`#press`) and **contact** (`#contact`) |
+| `assets/portfolio/` | 96px copies of each product's own app icon, served from this domain (the site loads no images from other domains) |
+| `affiliates/index.html` | the affiliate programme page. Policy from `~/ops/playbook/PLAYBOOK.md` Part 2 item 3; prices only as each app's own pricing page shows them that day |
 | `privacy/index.html` | this site's own privacy page: one analytics tool (Plausible), no cookies, no forms. Linked from "Privacy (this site)" in every footer. Update it in the same commit as any change to what the site loads |
 | `404.html` | the not-found page (noindex) |
 | `assets/site.css` | the one stylesheet all three pages share |
@@ -23,8 +25,13 @@ builtbykerr.com is the services business and lives in the `kerr-and-company`
 repo. Two GitHub Pages sites need two repositories, because a Pages repo serves
 exactly one custom domain via its `CNAME`.
 
-The four pages share their offer strip, header, icon sprite and footer as
-copies, not includes: there is no build step. Change one, change all four.
+Every hand-built page shares its header, icon sprite, footer and closing script
+as copies, not includes: there is no build step. Change one, change them all,
+then run `python3 scripts/legal_mirror.py`, which rebuilds `/legal/` and the
+three product mirrors from `privacy/index.html`'s shell (their mirrored text
+does not change). Sale lines carry `data-until` and `data-after`, so a reader
+sees the later price once a sale ends even before the page is edited; edit the
+page anyway when it does.
 
 ## Rules for this repository
 
@@ -39,11 +46,11 @@ copies, not includes: there is no build step. Change one, change all four.
 - **No invented facts.** No street address, no registration number, no client
   names, reviews, sales figures or user counts. Prices and requirements come
   from the payment system and the shipped product, never from memory.
-- **Link to policies, never restate them.** Refund windows differ by product
-  (30 days for Crisp, Docket and AdPlaybook; 14 for Outlier) and each product's
-  own page is authoritative. A summary that drifts from the document it
+- **Link to policies, never restate them.** Each product's own refund policy
+  or terms is authoritative (all three apps on sale say 30 days, read
+  21 Nov 2026). A summary that drifts from the document it
   summarises is worse than a link.
-- **Mind the three URL shapes.** Crisp and Docket use `/legal/<doc>/`,
+- **Mind the three URL shapes.** Crisp and Check Engine use `/legal/<doc>/`,
   AdPlaybook uses flat `/terms/` and `/privacy/`, Outlier uses flat files
   `/privacy.html` and `/terms.html`. Assuming one shape produces dead links.
 - **The ops gates read this site's CSS tokens by name.** `--ink` and `--ink-2`

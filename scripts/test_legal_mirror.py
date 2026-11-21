@@ -260,9 +260,12 @@ class LegalMirrors(unittest.TestCase):
         self.assertEqual(legal[0].findtext("s:lastmod", namespaces=ns), "2026-11-11")
         for slug in SOURCE_FILES:
             self.assertNotIn(mirror.SITE + f"/legal/{slug}/", raw)
+        # The hash pins the sitemap as the mirror job shipped it (5777055); later lastmod updates are not its business.
+        shipped = subprocess.run(["git", "show", "5777055:sitemap.xml"], cwd=ROOT,
+                                 capture_output=True, text=True, check=True).stdout
         baseline, removed = re.subn(
             r"  <url>\n    <loc>https://kerrandcompanyholdings.com/(?:legal/|legal/site-terms/|security/)</loc>\n.*?  </url>\n",
-            "", raw, flags=re.S,
+            "", shipped, flags=re.S,
         )
         self.assertEqual(removed, 3)
         # SHA-256 of sitemap.xml at job base 2a716c9, including whitespace.

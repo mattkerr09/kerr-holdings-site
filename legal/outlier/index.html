@@ -54,10 +54,10 @@
     <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#kc-mark-sm"/></svg><span class="brand-name">Kerr &amp; Company</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="/#products">Products</a></li>
-        <li><a href="/#studio">Built by Kerr</a></li>
-        <li><a href="/affiliates/">Affiliates</a></li>
+        <li><a href="/#portfolio">Portfolio</a></li>
+        <li><a href="/#operate">How we operate</a></li>
         <li><a href="/#company">Company</a></li>
+        <li><a href="/#press">Press</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
@@ -271,34 +271,47 @@
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#kc-mark-sm"/></svg><span class="brand-name">Kerr &amp; Company</span></a>
-      <p>An independent software company in Grand Rapids, Michigan.</p>
+      <p>Kerr &amp; Company LLC builds and owns software you pay for once. Grand Rapids, Michigan.</p>
     </div>
     <nav class="foot-col" aria-label="Company">
       <h2>Company</h2>
       <ul>
+        <li><a href="/#portfolio">Portfolio</a></li>
+        <li><a href="/#operate">How we operate</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/#company">Company record</a></li>
+        <li><a href="/#company">Company facts</a></li>
+        <li><a href="/#press">Press</a></li>
         <li><a href="/affiliates/">Affiliate programme</a></li>
-        <li><a href="/#contact">Contact</a></li>
-        <li><a href="https://matthewkerr.dev/" rel="nofollow">Matthew Kerr</a></li>
       </ul>
     </nav>
     <nav class="foot-col" aria-label="Legal">
       <h2>Legal</h2>
       <ul>
+        <li><a href="/legal/">Legal index</a></li>
         <li><a href="/#publishes">Product terms and policies</a></li>
-        <li><a href="/#purchases">How purchases are processed</a></li>
-        <li><a href="/#software">A note on the software</a></li>
+        <li><a href="/legal/site-terms/">Site terms</a></li>
         <li><a href="/privacy/">Privacy (this site)</a></li>
+        <li><a href="/security/">Security</a></li>
         <li><a href="/terms/">Post Desk terms</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="/#contact">Every address</a></li>
+        <li><a href="mailto:matthew@kerrandcompanyholdings.com">General and press</a></li>
+        <li><a href="mailto:hello@kerrandcompanyholdings.com">Affiliates</a></li>
+        <li><a href="mailto:admin@kerrandcompanyholdings.com">Security reports</a></li>
+        <li><a href="https://matthewkerr.dev/" rel="nofollow">Matthew Kerr</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap">
     <div class="foot-base">
-    <p>&copy; 2026 Kerr &amp; Company LLC, a Michigan limited liability company. Grand Rapids, Michigan.</p>
-    <p><a href="mailto:matthew@kerrandcompanyholdings.com">matthew@kerrandcompanyholdings.com</a></p>
-  </div></div>
+      <p>&copy; 2026 Kerr &amp; Company LLC, a Michigan limited liability company. Grand Rapids, Michigan.</p>
+      <p><a href="mailto:matthew@kerrandcompanyholdings.com">matthew@kerrandcompanyholdings.com</a></p>
+    </div>
+  </div>
 </footer>
 <script>
 (function(){
@@ -328,6 +341,12 @@
       if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus();}
     });
   }
+  // A sale line carries its end time in data-until and its later wording in data-after, so a
+  // reader never sees an ended sale even before the page itself is next edited.
+  var now=Date.now();
+  [].forEach.call(document.querySelectorAll('[data-until][data-after]'),function(el){
+    if(now>=Date.parse(el.getAttribute('data-until')))el.textContent=el.getAttribute('data-after');
+  });
 })();
 </script>
 </body>

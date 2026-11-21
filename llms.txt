@@ -1,32 +1,43 @@
 # Kerr & Company LLC
 
-> Kerr & Company LLC is an independent software company in Grand Rapids, Michigan. It makes Outlier, Crisp Video and Check Engine SEO, apps you buy once that run on your own machine (Outlier on Mac, Crisp and Check Engine on Mac and Windows), and runs Built by Kerr, a web studio for Grand Rapids businesses.
+> Kerr & Company LLC is a software company in Grand Rapids, Michigan, founded and owned by Matthew Kerr. It builds and owns desktop apps you pay for once, that run on your own computer, with no subscription: Crisp, Outlier and Check Engine SEO are on sale, and eight more products are in development.
 
-Kerr & Company LLC is a Michigan limited liability company in Grand Rapids, Michigan, owned by Matthew Kerr (https://matthewkerr.dev/). It trades as Built by Kerr for its client work. Contact: matthew@kerrandcompanyholdings.com.
+Kerr & Company LLC is a Michigan limited liability company in Grand Rapids, Michigan, owned by Matthew Kerr (https://matthewkerr.dev/). It also trades as Built by Kerr for client web work. Contact: matthew@kerrandcompanyholdings.com.
 
-## The three apps
+## How the company operates
 
-Each licence is a one-time purchase that covers up to 3 computers at a time (Macs for Outlier; Mac or Windows for Crisp and Check Engine), with no subscription. Prices are in US dollars. Check Engine SEO at $59 can be split into four payments, two weeks apart, with Klarna or Afterpay at checkout in the US; Crisp and Outlier cost less than the $50 those services need. Launch prices run through November 30, with the code shown for each app; from December 1 the regular prices apply.
+- Pay once: each app is one payment for a licence that covers up to 3 computers at a time. Nothing renews.
+- Private by default: the apps do their work on your own computer, and each app's privacy policy lists anything it sends.
+- 30-day refund: ask within 30 days for your money back; each app's refund policy has the details.
+- One accountable owner: Matthew Kerr founded the company, owns it, builds the products and answers the email.
 
-- [Outlier](https://outlier.host/): private, offline AI for Apple silicon Macs. Free to use with the Nano and Lite models; Pro, with every model and feature, is $49 once. Launch price: $24.50 once, through November 30. From December 1: $49. Get it with code FOUNDINGOUTLIER. Requires Apple silicon, macOS 15 or later.
-- [Crisp Video](https://crispvideo.app/): offline AI video restore and 4K upscaler, with a real timeline editor, for Mac and Windows. Free to use, with a small watermark; Pro is $29 once. Launch price: $14.50 once, through November 30. From December 1: $29. Get it with code FOUNDINGCRISP. Requires Apple silicon and macOS 14 or later on a Mac, or 64-bit Windows 10 or 11.
-- [Check Engine SEO](https://checkengineseo.com/): an app for Mac and Windows that audits any website with 99 checks and ranks what to fix first. Free to try: your score, how many problems each area has and the top problem in full; the full report is $59 once, or 4 × $14.75. Launch price: $29.50 once, through November 30. From December 1: $59. Get it with code FOUNDINGDOCKET. Requires Apple silicon or Intel and macOS 12 or later on a Mac, or 64-bit Windows.
-- [The apps on the company site](https://kerrandcompanyholdings.com/#products): each with its price, launch code and system requirements.
+## On sale
 
-## Built by Kerr
+Prices are in US dollars, read from each app's own pricing page on 21 November 2026. The Buy buttons on each app's site apply the sale; there is no code to type.
 
-- [Built by Kerr](https://builtbykerr.com/): web design, local SEO and AI tools for Grand Rapids businesses, from $999, with its prices published on its own site.
+- [Crisp](https://crispvideo.app/): restores and upscales old and low-resolution video, offline, on Mac and Windows. Free to use with a small watermark. Black Friday sale: $9.99 once through December 2. Then $29. Requires a Mac with Apple silicon and macOS 14 or later, or 64-bit Windows 10 or 11.
+- [Outlier](https://outlier.host/): a private AI engine that runs the model on your own Mac, even offline. Free to start with the Nano and Lite models. Black Friday sale: $16.99 once through December 2. Then $39. Requires a Mac with Apple silicon (M1 or newer) and macOS 15 or later.
+- [Check Engine SEO](https://checkengineseo.com/): an SEO audit app for Mac and Windows that checks a whole website, including whether AI search can read it, and ranks what to fix first. Free to try. Black Friday sale: $19.99 once through December 2. Then $39. Requires a Mac with Apple silicon or Intel and macOS 12 or later, or 64-bit Windows.
+- All three apps: Black Friday sale: $34.99 once through December 2. Then $79. The bundle is on each app's pricing page.
 
-## Affiliate programme
+## In development
 
-- [Affiliate programme](https://kerrandcompanyholdings.com/affiliates/): recommend Crisp, Check Engine SEO, AdPlaybook or Outlier with a personal code the buyer enters at checkout. 50% of each sale, 60% from the eleventh sale onward, payable 30 days after the sale and paid once a month by bank transfer. Apply at hello@kerrandcompanyholdings.com.
+- [BookBreaker](https://bookbreaker.bet/): a sports statistics app for Mac and Windows that shows the game count behind every trend. Statistics only, no betting. No download yet.
+- [AdPlaybook](https://adplaybook.app/): being rebuilt as an AI picture and video ad maker. Not on sale.
+- Study Tin: flashcards for iPhone that open your Anki decks.
+- Grid Hound: offline MGRS maps for land navigation.
+- Bedside Reader: reads your books aloud and exports them as audiobooks.
+- Chart Cottage: turns a photo into a cross-stitch pattern.
+- Card Lifeboat: recovers photos and files from memory cards and USB sticks.
+- Margin Lamp: a private grammar checker for Word.
 
 ## Company record
 
-- [Company & legal](https://kerrandcompanyholdings.com/#company): legal name Kerr & Company LLC; a limited liability company, State of Michigan, United States; Grand Rapids, Michigan; owner Matthew Kerr; contact matthew@kerrandcompanyholdings.com.
+- [Company facts](https://kerrandcompanyholdings.com/#company): legal name Kerr & Company LLC; a limited liability company, State of Michigan, United States; based in Grand Rapids, Michigan; founder and owner Matthew Kerr; contact matthew@kerrandcompanyholdings.com.
 - [What it publishes](https://kerrandcompanyholdings.com/#publishes): each product is governed by its own terms and privacy policy, and those documents control.
 - [How purchases are processed](https://kerrandcompanyholdings.com/#purchases): Dodo Payments is merchant of record. It takes the payment, is responsible for sales tax and VAT where it applies, and issues the licence key by email; refunds are handled through it within each product's stated window.
 - [A note on the software](https://kerrandcompanyholdings.com/#software): these products use machine-learning models that produce plausible output rather than verified fact. Review the output before you rely on it.
+- [Legal index](https://kerrandcompanyholdings.com/legal/): site terms, privacy, security, Post Desk terms and saved copies of the product legal pages.
 - [Privacy](https://kerrandcompanyholdings.com/privacy/): this site loads one analytics tool, Plausible, which sets no cookies and stores no personal data. It has no forms.
 
 ## Product terms and policies
@@ -34,21 +45,19 @@ Each licence is a one-time purchase that covers up to 3 computers at a time (Mac
 - [Crisp terms](https://crispvideo.app/legal/terms/)
 - [Crisp privacy](https://crispvideo.app/legal/privacy/)
 - [Crisp refunds](https://crispvideo.app/legal/refunds/)
+- [Outlier terms](https://outlier.host/terms.html)
+- [Outlier privacy](https://outlier.host/privacy.html)
 - [Check Engine SEO terms](https://checkengineseo.com/legal/terms/)
 - [Check Engine SEO privacy](https://checkengineseo.com/legal/privacy/)
 - [Check Engine SEO refunds](https://checkengineseo.com/legal/refunds/)
 - [AdPlaybook terms](https://adplaybook.app/terms/)
 - [AdPlaybook privacy](https://adplaybook.app/privacy/)
-- [Outlier terms](https://outlier.host/terms.html)
-- [Outlier privacy](https://outlier.host/privacy.html)
 - [Built by Kerr terms](https://builtbykerr.com/legal/terms.html)
 - [Built by Kerr privacy](https://builtbykerr.com/legal/privacy.html)
 
-## More from Kerr & Company
+## Press and contact
 
-- [Outlier](https://outlier.host/): private, offline AI for your Mac
-- [Crisp Video](https://crispvideo.app/): restore and upscale video offline on your Mac
-- [Check Engine SEO](https://checkengineseo.com/): website audits that rank what to fix first
-- [AdPlaybook](https://adplaybook.app/): ad copy within every platform's limits
-- [Bookbreaker](https://bookbreaker.bet/): free arbitrage and +EV betting app for Mac
-- [Built by Kerr](https://builtbykerr.com/): websites and local SEO for Grand Rapids businesses
+- [Press](https://kerrandcompanyholdings.com/#press): a description you can quote, and the company mark. Please write the founder's name as Matthew Kerr.
+- General and press: matthew@kerrandcompanyholdings.com
+- Affiliate applications: hello@kerrandcompanyholdings.com ([the programme](https://kerrandcompanyholdings.com/affiliates/): 50% of each sale, 60% from the eleventh, paid 30 days after the sale by bank transfer)
+- Security reports: admin@kerrandcompanyholdings.com ([how to report](https://kerrandcompanyholdings.com/security/))
