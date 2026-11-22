@@ -24,7 +24,6 @@ READ_AGAIN = {
     for filename in (
         "crisp-terms.html", "crisp-refunds.html",
         "outlier-terms.html",
-        "checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html",
     )
 }
 # 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research can search the web with web search off, until 1.11.1018);
@@ -33,6 +32,12 @@ READ_AGAIN["outlier-privacy.html"] = DATA / "legal-sources-2026-11-21b"
 # 22 Nov 2026 22:15Z: crispvideo.app's privacy page changed (the offline line names the sale price check and the
 # optional Max download; "the two one-time counts" became the anonymous counts); read again into its own folder (RULES 72).
 READ_AGAIN["crisp-privacy.html"] = DATA / "legal-sources-2026-11-22"
+# 22 Nov 2026 23:27Z: checkengineseo.com's terms, privacy and refund pages changed (the support address is now
+# support@checkengineseo.com, not support@docketseo.app); read again into their own folder (RULES 72).
+READ_AGAIN.update({
+    filename: DATA / "legal-sources-2026-11-22b"
+    for filename in ("checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html")
+})
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),
