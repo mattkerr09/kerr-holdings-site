@@ -55,16 +55,25 @@ HASHES_21B = {
     "outlier-privacy.html": "22224ffdf293861497f6ca2ff65dd431a55d3b536e12de5ce0499459ff5def7e",
     "read-at.txt": "114907e296e995a2981872173870e44126d2d707103d50d3a1f238f5175ad5a5",
 }
+# 22 Nov 2026 22:15Z: crispvideo.app's privacy page changed (offline line, the anonymous counts), read again on its own (RULES 72).
+EVIDENCE_22 = ROOT / "data/legal-sources-2026-11-22"
+HASHES_22 = {
+    "crisp-privacy.html": "76cd6c7b8cdd09f592643de6f350d80ca4f52b83de82944d4ad1d9ca59dd68d4",
+    "read-at.txt": "991b63e600caa8f1913cc6bbd61299324c50f129bb7f02beea841ee195c08c7b",
+}
 WINDOWS = {
     EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
     EVIDENCE_21: "read between 21 November 2026 at 21:05:12 UTC and 21 November 2026 at 21:05:14 UTC",
     EVIDENCE_21B: "read between 21 November 2026 at 22:58:52 UTC and 21 November 2026 at 22:58:53 UTC",
+    EVIDENCE_22: "read between 22 November 2026 at 22:15:22 UTC and 22 November 2026 at 22:15:22 UTC",
 }
 
 
 def evidence(filename):
     if filename == "outlier-privacy.html":
         return EVIDENCE_21B
+    if filename == "crisp-privacy.html":
+        return EVIDENCE_22
     return EVIDENCE_21 if filename in HASHES_21 else EVIDENCE
 # Independent domain list: other Kerr sites and worker hosts require nofollow.
 DOMAINS = {
@@ -173,7 +182,7 @@ def assert_words(case, expected, actual, label):
 
 class LegalMirrors(unittest.TestCase):
     def test_evidence_unchanged(self):
-        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B)]:
+        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22)]:
             self.assertEqual({p.name for p in folder.iterdir()}, set(hashes))
             for filename, digest in hashes.items():
                 with self.subTest(folder=folder.name, source=filename):

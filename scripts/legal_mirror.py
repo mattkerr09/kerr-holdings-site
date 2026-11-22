@@ -22,7 +22,7 @@ SOURCES = DATA / "legal-sources-2026-11-11"
 READ_AGAIN = {
     filename: DATA / "legal-sources-2026-11-21"
     for filename in (
-        "crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html",
+        "crisp-terms.html", "crisp-refunds.html",
         "outlier-terms.html",
         "checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html",
     )
@@ -30,6 +30,9 @@ READ_AGAIN = {
 # 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research can search the web with web search off, until 1.11.1018);
 # read again into its own folder (RULES 72: a facts fix copied from the live page, not a new promise).
 READ_AGAIN["outlier-privacy.html"] = DATA / "legal-sources-2026-11-21b"
+# 22 Nov 2026 22:15Z: crispvideo.app's privacy page changed (the offline line names the sale price check and the
+# optional Max download; "the two one-time counts" became the anonymous counts); read again into its own folder (RULES 72).
+READ_AGAIN["crisp-privacy.html"] = DATA / "legal-sources-2026-11-22"
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),
