@@ -69,12 +69,21 @@ HASHES_22B = {
     "checkengine-terms.html": "6341c96c2e1f7d8fa0a41000c8618a4a69fc2b40df238c234639895708003329",
     "read-at.txt": "272465b60e11e1c6c2f320f5bdde16c1bcc3aca03fe28c7dd5f9aff2ec58e0ed",
 }
+# 3 Dec 2026 09:11Z: checkengineseo.com's terms, privacy and refunds changed (the sale line ended, US spelling), read again (RULES 72).
+EVIDENCE_1203 = ROOT / "data/legal-sources-2026-12-03"
+HASHES_1203 = {
+    "checkengine-privacy.html": "fdf90e0f602f8a4b945291dcbd44ad38b74c95dc017ffd3a6c0566ef72d67aa5",
+    "checkengine-refunds.html": "f8b7b92ff5ff520ce474c11eb70a899bebb2bfc412500bccbd0eda98b5282405",
+    "checkengine-terms.html": "674769258449fcde6d7b384284896b7cdd76d679fa1873fbb898f6c8620f97c4",
+    "read-at.txt": "4400b97313a9382f60e7b482941bc296d8d97fe067a0239be54831f73fe51882",
+}
 WINDOWS = {
     EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
     EVIDENCE_21: "read between 21 November 2026 at 21:05:12 UTC and 21 November 2026 at 21:05:14 UTC",
     EVIDENCE_21B: "read between 21 November 2026 at 22:58:52 UTC and 21 November 2026 at 22:58:53 UTC",
     EVIDENCE_22: "read between 22 November 2026 at 22:15:22 UTC and 22 November 2026 at 22:15:22 UTC",
     EVIDENCE_22B: "read between 22 November 2026 at 23:27:49 UTC and 22 November 2026 at 23:27:49 UTC",
+    EVIDENCE_1203: "read between 3 December 2026 at 09:11:35 UTC and 3 December 2026 at 09:11:35 UTC",
 }
 
 
@@ -83,6 +92,8 @@ def evidence(filename):
         return EVIDENCE_21B
     if filename == "crisp-privacy.html":
         return EVIDENCE_22
+    if filename in HASHES_1203:
+        return EVIDENCE_1203
     if filename in HASHES_22B:
         return EVIDENCE_22B
     return EVIDENCE_21 if filename in HASHES_21 else EVIDENCE
@@ -193,7 +204,7 @@ def assert_words(case, expected, actual, label):
 
 class LegalMirrors(unittest.TestCase):
     def test_evidence_unchanged(self):
-        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22), (EVIDENCE_22B, HASHES_22B)]:
+        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22), (EVIDENCE_22B, HASHES_22B), (EVIDENCE_1203, HASHES_1203)]:
             self.assertEqual({p.name for p in folder.iterdir()}, set(hashes))
             for filename, digest in hashes.items():
                 with self.subTest(folder=folder.name, source=filename):
@@ -268,7 +279,7 @@ class LegalMirrors(unittest.TestCase):
             self.assertEqual(robots, ["noindex, follow" if slug else "index,follow"])
             self.assertIn(f'<link rel="canonical" href="{mirror.SITE + route}">', html)
             self.assertEqual(sum(tag == "h1" for tag, _ in audit.elements), 1)
-            self.assertIn('src="https://plausible.io/js/pa-ghRhArMvH76L24u8nWrRp.js"', html)
+            self.assertIn('src="https://stats.kerrandcompanyholdings.com/js/pa-WQu8XYRyTpfNR8RTvxIZv.js"', html)  # own Plausible since 8193665
             self.assertIn('<link rel="stylesheet" href="/assets/site.css">', html)
             authored = Audit(html, authored=True).text
             self.assertNotRegex(authored, "[\u2013\u2014]")

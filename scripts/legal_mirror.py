@@ -38,6 +38,12 @@ READ_AGAIN.update({
     filename: DATA / "legal-sources-2026-11-22b"
     for filename in ("checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html")
 })
+# 3 Dec 2026 (2026-12-03T09:11:35Z): checkengineseo.com's terms, privacy and refund pages changed (the Black Friday sale line
+# is gone after the sale ended at 2026-12-03T07:59:59Z, US spelling, the free version's wording); read again (RULES 72).
+READ_AGAIN.update({
+    filename: DATA / "legal-sources-2026-12-03"
+    for filename in ("checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html")
+})
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),
