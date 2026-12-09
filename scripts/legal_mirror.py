@@ -54,8 +54,10 @@ PRODUCTS = {
 }
 KERR_DOMAINS = {
     "crispvideo.app", "outlier.host", "checkengineseo.com", "docketseo.app",
-    "builtbykerr.com", "matthewkerr.dev",
-    "adplaybook.app", "kerrco.workers.dev",
+    "builtbykerr.com", "matthewkerr.dev", "adplaybook.app", "kerrco.workers.dev",
+    "bedsidereader.com", "studytin.com", "gridhound.app", "grammarnest.com",
+    "cardlifeboat.com", "counttwice.app", "mindtheminutes.com",
+    "stitchograph.com", "bookbreaker.bet",
 }
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 # These are product-site navigation, sales boxes, subscription boxes and footers.
@@ -135,9 +137,9 @@ def link_attrs(attrs, base):
             else:
                 attrs.pop("rel", None)
         if is_kerr_link(attrs["href"], base):
-            rel = attrs.get("rel", "").split()
-            if "nofollow" not in rel:
-                rel.append("nofollow")
+            rel = (attrs.get("rel") or "").split()
+            existing = {token.lower() for token in rel}
+            rel.extend(token for token in ("nofollow", "noopener") if token not in existing)
             attrs["rel"] = " ".join(rel)
     return attrs
 
@@ -229,7 +231,7 @@ def mirror_body(slug):
             raise ValueError(f"Expected one legal title: {filename}")
         parts.append(
             f'<section data-source="{filename}">\n'
-            f'<p class="source">Mirrored from <a href="{info["url"]}" rel="nofollow">'
+            f'<p class="source">Mirrored from <a href="{info["url"]}" rel="nofollow noopener">'
             f'{info["url"]}</a>, {read_window(info)}. {GOVERNS}</p>\n'
             f'<div class="mirrored-text">{mirror_node(tree, info["url"])}</div>\n'
             '</section>'
