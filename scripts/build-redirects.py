@@ -82,7 +82,7 @@ def published_paths(repo: Path) -> list[str]:
     files = [f for f in out.stdout.split()
              if f.endswith(".html") and not f.startswith(("404", "_"))]
     # The homepage stays: this domain is now the LLC entity page.
-    # On 11 Nov 2026, the CEO approved local legal destinations for these stubs.
+    # 11 Nov 2026: Keep the legal stubs pointed at local pages.
     local_pages = {"index.html", "legal/terms.html", "legal/privacy.html"}
     return sorted(f for f in files if f not in local_pages)
 

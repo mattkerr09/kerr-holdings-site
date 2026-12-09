@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline regression checks for the CEO's 11 November 2026 legal fixes."""
+"""Offline regression checks for the 11 November 2026 legal fixes."""
 
 from contextlib import redirect_stdout
 from html import unescape
@@ -33,7 +33,7 @@ NEW_URL = "https://checkengineseo.com/"
 ALLOWED = (
     "index.html", "about/index.html", "privacy/index.html", "affiliates/index.html",
     "post-desk/index.html", "terms/index.html",
-    # 11 Nov review: _config.yml serves .well-known and keeps data/ out (Article Studio, reviewed by hand).
+    # _config.yml serves .well-known and keeps data/ out.
     "_config.yml", "404.html", "llms.txt",
     "legal/index.html", "legal/site-terms/index.html", "legal/terms.html",
     "legal/privacy.html", "security/index.html", ".well-known/security.txt",
@@ -180,7 +180,8 @@ class LegalFixes(unittest.TestCase):
             for filename in ["legal/disclaimer.html", "services/example.html"]:
                 self.assertIn("https://builtbykerr.com/" + filename, (root / filename).read_text())
         self.assertEqual((ROOT / "legal/disclaimer.html").read_text(), baseline("legal/disclaimer.html"))
-        self.assertRegex((ROOT / "scripts/build-redirects.py").read_text(), r"11 Nov 2026, the CEO")
+        self.assertIn("11 Nov 2026: Keep the legal stubs pointed at local pages.",
+                      (ROOT / "scripts/build-redirects.py").read_text())
 
     def test_security_page_and_security_txt(self):
         raw = (ROOT / "security/index.html").read_text(encoding="utf-8")

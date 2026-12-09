@@ -16,9 +16,9 @@ from urllib.parse import urljoin, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SOURCES = DATA / "legal-sources-2026-11-11"
-# 21 Nov 2026, RULES 72: a saved copy whose product page has changed since its read is read again into a new dated
+# 21 Nov 2026: a saved copy whose product page has changed since its read is read again into a new dated
 # folder, with its own read-at.txt. The mirrors only copy policies already live on each product's own site, so a
-# newer read is not a new promise (CEO, 21 Nov). Every document is now from the 21 Nov read.
+# newer read is not a new promise. Every document is now from the 21 Nov read.
 READ_AGAIN = {
     filename: DATA / "legal-sources-2026-11-21"
     for filename in (
@@ -27,19 +27,19 @@ READ_AGAIN = {
     )
 }
 # 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research can search the web with web search off, until 1.11.1018);
-# read again into its own folder (RULES 72: a facts fix copied from the live page, not a new promise).
+# read again into its own folder to record the correction already live on the product site.
 READ_AGAIN["outlier-privacy.html"] = DATA / "legal-sources-2026-11-21b"
 # 22 Nov 2026 22:15Z: crispvideo.app's privacy page changed (the offline line names the sale price check and the
-# optional Max download; "the two one-time counts" became the anonymous counts); read again into its own folder (RULES 72).
+# optional Max download; "the two one-time counts" became the anonymous counts); read again into its own folder.
 READ_AGAIN["crisp-privacy.html"] = DATA / "legal-sources-2026-11-22"
 # 22 Nov 2026 23:27Z: checkengineseo.com's terms, privacy and refund pages changed (the support address is now
-# support@checkengineseo.com, not support@docketseo.app); read again into their own folder (RULES 72).
+# support@checkengineseo.com, not support@docketseo.app); read again into their own folder.
 READ_AGAIN.update({
     filename: DATA / "legal-sources-2026-11-22b"
     for filename in ("checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html")
 })
 # 3 Dec 2026 (2026-12-03T09:11:35Z): checkengineseo.com's terms, privacy and refund pages changed (the Black Friday sale line
-# is gone after the sale ended at 2026-12-03T07:59:59Z, US spelling, the free version's wording); read again (RULES 72).
+# is gone after the sale ended at 2026-12-03T07:59:59Z, US spelling, the free version's wording); read again.
 READ_AGAIN.update({
     filename: DATA / "legal-sources-2026-12-03"
     for filename in ("checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html")

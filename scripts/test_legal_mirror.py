@@ -36,7 +36,7 @@ HASHES = {
     "outlier-terms.html": "caea72ef8361baea109d26343dc707acfda96cc2c718d2bb87a2f1a4a28bfaca",
     "read-at.txt": "5896384a4043850987a238f917e5ef44a602273c894052bf340295428326ab7e",
 }
-# 21 Nov 2026, RULES 72: every mirrored document was read again (the 11 Nov copies stay as evidence).
+# 21 Nov 2026: every mirrored document was read again (the 11 Nov copies stay as evidence).
 EVIDENCE_21 = ROOT / "data/legal-sources-2026-11-21"
 HASHES_21 = {
     "checkengine-privacy.html": "53e8c04f99475c02778505ceaf1461f3d5ffa1cffc334f9b77ac9bf43dbddb30",
@@ -49,19 +49,19 @@ HASHES_21 = {
     "outlier-terms.html": "5ae279fbe5c894ab42aa8acb6bed6b2987c433b9d9fadf3297e0c008b2752b7f",
     "read-at.txt": "beef6163d5417fbec9d395fb2c9fd79e994e9dc3ffff4ad199035943b36a3202",
 }
-# 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research and web search), read again on its own (RULES 72).
+# 21 Nov 2026 22:58Z: outlier.host's privacy page changed (Research and web search), read again on its own.
 EVIDENCE_21B = ROOT / "data/legal-sources-2026-11-21b"
 HASHES_21B = {
     "outlier-privacy.html": "22224ffdf293861497f6ca2ff65dd431a55d3b536e12de5ce0499459ff5def7e",
     "read-at.txt": "114907e296e995a2981872173870e44126d2d707103d50d3a1f238f5175ad5a5",
 }
-# 22 Nov 2026 22:15Z: crispvideo.app's privacy page changed (offline line, the anonymous counts), read again on its own (RULES 72).
+# 22 Nov 2026 22:15Z: crispvideo.app's privacy page changed (offline line, the anonymous counts), read again on its own.
 EVIDENCE_22 = ROOT / "data/legal-sources-2026-11-22"
 HASHES_22 = {
     "crisp-privacy.html": "76cd6c7b8cdd09f592643de6f350d80ca4f52b83de82944d4ad1d9ca59dd68d4",
     "read-at.txt": "991b63e600caa8f1913cc6bbd61299324c50f129bb7f02beea841ee195c08c7b",
 }
-# 22 Nov 2026 23:27Z: checkengineseo.com's terms, privacy and refunds changed (support@checkengineseo.com), read again (RULES 72).
+# 22 Nov 2026 23:27Z: checkengineseo.com's terms, privacy and refunds changed (support@checkengineseo.com), read again.
 EVIDENCE_22B = ROOT / "data/legal-sources-2026-11-22b"
 HASHES_22B = {
     "checkengine-privacy.html": "63764617eb7256a24f3d5896cf9b2d45dec693defb2e685ba55588da5c717ec3",
@@ -69,7 +69,7 @@ HASHES_22B = {
     "checkengine-terms.html": "6341c96c2e1f7d8fa0a41000c8618a4a69fc2b40df238c234639895708003329",
     "read-at.txt": "272465b60e11e1c6c2f320f5bdde16c1bcc3aca03fe28c7dd5f9aff2ec58e0ed",
 }
-# 3 Dec 2026 09:11Z: checkengineseo.com's terms, privacy and refunds changed (the sale line ended, US spelling), read again (RULES 72).
+# 3 Dec 2026 09:11Z: checkengineseo.com's terms, privacy and refunds changed (the sale line ended, US spelling), read again.
 EVIDENCE_1203 = ROOT / "data/legal-sources-2026-12-03"
 HASHES_1203 = {
     "checkengine-privacy.html": "fdf90e0f602f8a4b945291dcbd44ad38b74c95dc017ffd3a6c0566ef72d67aa5",
