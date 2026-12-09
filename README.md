@@ -14,7 +14,7 @@ governs whichever product they bought.
 |---|---|
 | `index.html` | the homepage (rebuilt 21 Nov 2026 as a company page): hero with an at-a-glance card, the **portfolio** (`#portfolio`; on sale `#products`, in development `#in-development`), **how we operate** (`#operate`), **company facts** (`#company`: the record, *What it publishes*, *How purchases are processed*, *A note on the software*), **press** (`#press`) and **contact** (`#contact`) |
 | `assets/portfolio/` | 96px copies of each product's own app icon, served from this domain (the site loads no images from other domains) |
-| `affiliates/index.html` | the affiliate programme page. Policy from `~/ops/playbook/PLAYBOOK.md` Part 2 item 3; prices only as each app's own pricing page shows them that day |
+| `affiliates/index.html` | the affiliate programme page. Policy from the company affiliate playbook; prices only as each app's own pricing page shows them that day |
 | `privacy/index.html` | this site's own privacy page: one analytics tool (Plausible), no cookies, no forms. Linked from "Privacy (this site)" in every footer. Update it in the same commit as any change to what the site loads |
 | `404.html` | the not-found page (noindex) |
 | `assets/site.css` | the one stylesheet all three pages share |

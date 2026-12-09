@@ -4,15 +4,15 @@
    sunflower mark, so the two Kerr sites read as one company. The display face
    is the system serif this domain always used; nothing is downloaded.
 
-   TOKENS THE OPS GATES READ, so do not rename them:
-     ink, ink-2 on paper, card, sink   ops/bin/contrast-gate.py (AA, 4.5:1)
-     mark                              ops/bin/favicon-gate.py (icon colour)
+   TOKENS OUR CHECKS READ, so do not rename them:
+     ink, ink-2 on paper, card, sink   the contrast check (AA, 4.5:1)
+     mark                              the favicon check (icon colour)
    accent-ink is the only amber used for TEXT; mark is for strokes and rules
    (3.2:1 on sink, fine for a graphic, not for words). live is a status dot,
    never text.
 
    TYPE SCALE. Eight sizes and no others: 12, 14, 16, 17, 20, 26, 36 and the
-   h1. ops/bin/type-scale-gate.py fails the homepage above 14 distinct rendered
+   h1. A type-scale check fails the homepage above 14 distinct rendered
    sizes, and the cause is always a one-off value picked to sit well beside its
    neighbour. Use a token.
 

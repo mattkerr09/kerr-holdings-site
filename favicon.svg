@@ -4,7 +4,7 @@
        than builtbykerr's black on white, so the two tabs are still told apart.
        Petals are FILLED, not outlined: at 16px an outline is sub-pixel and the
        mark turns to mud. #F0B545 is the site's "mark" token (dark theme) and
-       #17130C its "ink" token, which is what ops/bin/favicon-gate.py compares.
+       #17130C its "ink" token, which is what the favicon check compares.
        (No double hyphen anywhere in this comment: XML forbids it, and one
        invalid comment makes the whole icon fail to load.) -->
   <rect width="100" height="100" rx="22" fill="#17130C"/>

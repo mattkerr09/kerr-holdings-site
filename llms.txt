@@ -15,7 +15,7 @@ Kerr & Company LLC is a Michigan limited liability company in Grand Rapids, Mich
 
 All prices are in US dollars, read from each app's own pricing page on 21 November 2026. The Buy buttons on each app's site apply the sale; there is no code to type.
 
-- [Crisp](https://crispvideo.app/): restores and upscales old and low-resolution video, offline, on Mac and Windows. Free to use with a small watermark. $19 once. Requires a Mac with Apple silicon and macOS 14 or later, or 64-bit Windows 10 or 11.
+- [Crisp](https://crispvideo.app/): restores and upscales old and low-resolution video, offline, on Mac and Windows. Free to use with a small watermark. $29 once. Requires a Mac with Apple silicon and macOS 14 or later, or 64-bit Windows 10 or 11.
 - [Outlier](https://outlier.host/): a private AI engine that runs the model on your own Mac, even offline. Free to start with the Nano and Lite models. $39 once. Requires a Mac with Apple silicon (M1 or newer) and macOS 15 or later.
 - [Check Engine SEO](https://checkengineseo.com/): an SEO audit app for Mac and Windows that checks a whole website, including whether AI search can read it, and ranks what to fix first. Free to try. $39 once. Requires a Mac with Apple silicon or Intel and macOS 12 or later, or 64-bit Windows.
 - All three apps: $79 once. The bundle is on each app's pricing page.
