@@ -65,7 +65,7 @@ PAGE = """<!doctype html>
 <main>
   <p><strong>This page has moved.</strong></p>
   <p>Kerr &amp; Company&rsquo;s services now live at
-     <a href="{new}">{shown}</a>.</p>
+     <a href="{new}" rel="nofollow noopener">{shown}</a>.</p>
   <p>If you are not redirected, follow the link above.</p>
 </main>
 </body>

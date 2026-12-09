@@ -178,8 +178,13 @@ class LegalFixes(unittest.TestCase):
             for filename in ["legal/terms.html", "legal/privacy.html"]:
                 self.assertEqual((root / filename).read_text(), "Keep local stub")
             for filename in ["legal/disclaimer.html", "services/example.html"]:
-                self.assertIn("https://builtbykerr.com/" + filename, (root / filename).read_text())
-        self.assertEqual((ROOT / "legal/disclaimer.html").read_text(), baseline("legal/disclaimer.html"))
+                link, = Audit((root / filename).read_text()).links
+                self.assertEqual(link["href"], "https://builtbykerr.com/" + filename)
+                self.assertEqual(set(link["rel"].split()), {"nofollow", "noopener"})
+        filename = "legal/disclaimer.html"
+        anchor = '<a href="https://builtbykerr.com/legal/disclaimer.html"'
+        expected = baseline(filename).replace(anchor + ">", anchor + ' rel="nofollow noopener">')
+        self.assertEqual((ROOT / filename).read_text(), expected)
         self.assertIn("11 Nov 2026: Keep the legal stubs pointed at local pages.",
                       (ROOT / "scripts/build-redirects.py").read_text())
 
