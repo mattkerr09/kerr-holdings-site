@@ -253,7 +253,7 @@ INDEX_LINES = (
 )
 
 
-def page(title, description, route, intro, content, noindex=False):
+def page(title, description, route, intro, content, nested=False):
     shell = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
     before, rest = shell.split('<main id="main">', 1)
     _, after = rest.split("</main>", 1)
@@ -269,8 +269,7 @@ def page(title, description, route, intro, content, noindex=False):
     before = before.replace(SITE + "/privacy/", SITE + route)
     before = re.sub(r'(<meta property="og:image:alt" content=")[^"]*',
                     r'\g<1>Kerr &amp; Company LLC, Grand Rapids, Michigan.', before)
-    if noindex:
-        before = before.replace('content="index,follow"', 'content="noindex, follow"')
+    if nested:
         # Extend the shell's document spacing to the nested, preserved headings.
         before = before.replace("</head>", '''<style>
 .doc > section + section{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule-2)}
@@ -310,14 +309,14 @@ def build_pages():
         for route, label, line in INDEX_LINES
     ) + "\n</ul>"
     pages = {"legal/index.html": page(
-        "Legal", "Company pages and saved copies of product legal pages.", "/legal/",
+        "Legal", "Company pages and saved copies of the privacy policy and terms for each Kerr & Company product, in one place.", "/legal/",
         "Company pages and copies of our products' legal pages are listed below.", content,
     )}
     for slug, (name, _) in PRODUCTS.items():
         intro, content = mirror_body(slug)
         pages[f"legal/{slug}/index.html"] = page(
             f"{name} legal mirror", f"A saved copy of {name}'s legal pages.",
-            f"/legal/{slug}/", intro, content, noindex=True,
+            f"/legal/{slug}/", intro, content, nested=True,
         )
     return pages
 

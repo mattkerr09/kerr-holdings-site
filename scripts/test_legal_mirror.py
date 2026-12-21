@@ -276,7 +276,7 @@ class LegalMirrors(unittest.TestCase):
                 print(f"  ({host}, {nofollow}): {count}")
             self.assertEqual(shell_anchors(html), shell_anchors(shell), route)
             robots = re.findall(r'<meta name="robots" content="([^"]+)">', html)
-            self.assertEqual(robots, ["noindex, follow" if slug else "index,follow"])
+            self.assertEqual(robots, ["index,follow"])
             self.assertIn(f'<link rel="canonical" href="{mirror.SITE + route}">', html)
             self.assertEqual(sum(tag == "h1" for tag, _ in audit.elements), 1)
             self.assertIn('src="https://stats.kerrandcompanyholdings.com/js/pa-WQu8XYRyTpfNR8RTvxIZv.js"', html)  # own Plausible since 8193665
@@ -321,7 +321,7 @@ class LegalMirrors(unittest.TestCase):
         self.assertEqual(len(legal), 1)
         self.assertEqual(legal[0].findtext("s:lastmod", namespaces=ns), "2026-11-11")
         for slug in SOURCE_FILES:
-            self.assertNotIn(mirror.SITE + f"/legal/{slug}/", raw)
+            self.assertEqual(raw.count(f"<loc>{mirror.SITE}/legal/{slug}/</loc>"), 1)
         # The hash pins the sitemap as the mirror job shipped it (5777055); later lastmod updates are not its business.
         shipped = subprocess.run(["git", "show", "5777055:sitemap.xml"], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout
