@@ -325,6 +325,7 @@ ul{margin:0}
 }
 .company-body{max-width:var(--measure)}
 .company-body > h3{margin:3rem 0 .8rem;padding-top:1.5rem;border-top:1px solid var(--rule-2)}
+.company-body > h3:first-child{margin-top:0;padding-top:0;border-top:0}
 .company-body p{color:var(--ink-2)}
 .record{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem 1.5rem;margin:0;
   padding:1.4rem 1.5rem;border:1px solid var(--rule-2);border-radius:var(--radius);background:var(--card)}
@@ -364,6 +365,7 @@ ul{margin:0}
 @media (max-width:30rem){.email{font-size:var(--fs-lg)}}
 .email-line{margin:1.1rem 0 1.5rem}
 .contact-list dd{color:var(--ink-2)}
+.contact-list + .actions{margin-top:1.5rem}
 
 /* ── document pages (affiliates, 404) ─────────────────────────────────── */
 .page-head{padding-block:clamp(3rem,7vw,5rem) clamp(2rem,4vw,3rem);border-bottom:1px solid var(--rule);
