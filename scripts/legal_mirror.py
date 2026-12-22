@@ -56,6 +56,13 @@ READ_AGAIN.update({
         "checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html",
     )
 })
+# 22 Dec 2026 (2026-12-22T11:14:57Z): outlier.host's terms and privacy page changed again (Windows PCs named beside Macs, the
+# support address, two background downloads on the privacy page), as did checkengineseo.com's terms and refund pages (a
+# history note left out of the terms; "Macs" became "computers" in the refund page); read again into their own folder.
+READ_AGAIN.update({
+    filename: DATA / "legal-sources-2026-12-22b"
+    for filename in ("outlier-terms.html", "outlier-privacy.html", "checkengine-terms.html", "checkengine-refunds.html")
+})
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),

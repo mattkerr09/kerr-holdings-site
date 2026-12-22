@@ -90,6 +90,15 @@ HASHES_1222 = {
     "outlier-terms.html": "17640a330426bcf7d24b5ee4a6c7f5f0fe3f0b0a5a822cc697fe55ea8f010166",
     "read-at.txt": "98fcceb35fd1f34fb8f0748c7cd6311ad01da21bb136c3ec2036579b32f9714d",
 }
+# 2026-12-22T11:14:57Z: Outlier's terms and privacy, Check Engine's terms and refunds changed again.
+EVIDENCE_1222B = ROOT / "data/legal-sources-2026-12-22b"
+HASHES_1222B = {
+    "checkengine-refunds.html": "31226c34c80995c0c470428417de55635815371240b8a0bef3a3428a8059fcae",
+    "checkengine-terms.html": "586aaf5ce1f21bec7095402c3a9f930e82ad777f1f5ca71e70d451062a8a69f4",
+    "outlier-privacy.html": "2601109feb99ea63a6857ccc59d57ddbf5703088409f4497b04df6fa55ea457e",
+    "outlier-terms.html": "e6e2be0a36d643407cbf272b70f516e3ab7e244f85c6fc6045bb96bbbffeefd5",
+    "read-at.txt": "5ece2bfaa212900f00819fd94ecfaac5f1f4a6703f7fcac8a24a23568fb2d5ec",
+}
 WINDOWS = {
     EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
     EVIDENCE_21: "read between 21 November 2026 at 21:05:12 UTC and 21 November 2026 at 21:05:14 UTC",
@@ -98,10 +107,13 @@ WINDOWS = {
     EVIDENCE_22B: "read between 22 November 2026 at 23:27:49 UTC and 22 November 2026 at 23:27:49 UTC",
     EVIDENCE_1203: "read between 3 December 2026 at 09:11:35 UTC and 3 December 2026 at 09:11:35 UTC",
     EVIDENCE_1222: "read between 22 December 2026 at 08:06:11 UTC and 22 December 2026 at 08:06:12 UTC",
+    EVIDENCE_1222B: "read between 22 December 2026 at 11:14:57 UTC and 22 December 2026 at 11:14:59 UTC",
 }
 
 
 def evidence(filename):
+    if filename in HASHES_1222B:
+        return EVIDENCE_1222B
     if filename in HASHES_1222:
         return EVIDENCE_1222
     if filename == "outlier-privacy.html":
@@ -223,7 +235,7 @@ def assert_words(case, expected, actual, label):
 
 class LegalMirrors(unittest.TestCase):
     def test_evidence_unchanged(self):
-        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22), (EVIDENCE_22B, HASHES_22B), (EVIDENCE_1203, HASHES_1203), (EVIDENCE_1222, HASHES_1222)]:
+        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22), (EVIDENCE_22B, HASHES_22B), (EVIDENCE_1203, HASHES_1203), (EVIDENCE_1222, HASHES_1222), (EVIDENCE_1222B, HASHES_1222B)]:
             self.assertEqual({p.name for p in folder.iterdir()}, set(hashes))
             for filename, digest in hashes.items():
                 with self.subTest(folder=folder.name, source=filename):
