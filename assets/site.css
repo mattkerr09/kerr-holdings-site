@@ -290,7 +290,7 @@ ul{margin:0}
 .port-note{max-width:46rem;margin:1.25rem 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
 .dev-grid{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1px;background:var(--rule);
   border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
 .dev-grid li{display:flex;gap:1rem;align-items:flex-start;padding:1.15rem 1.25rem;background:var(--card)}
 .dev-grid h4{margin:0;font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;line-height:1.25}
 .dev-grid p{margin:.2rem 0 0;font-size:var(--fs-sm);color:var(--ink-2)}

@@ -63,8 +63,8 @@
   <div class="wrap">
     <p class="eyebrow">Kerr &amp; Company LLC &middot; Grand Rapids, Michigan</p>
     <h1>Affiliate programme</h1>
-    <p class="lead"><a href="/">Kerr &amp; Company LLC</a> sells three apps, each a
-  one-time purchase. If you write, film or talk about Mac or Windows software and
+    <p class="lead"><a href="/">Kerr &amp; Company LLC</a> sells desktop apps you pay for once.
+  This programme covers three of them: Crisp, Outlier and Check Engine SEO. If you write, film or talk about Mac or Windows software and
   would recommend one of them, you can be paid for the sales you send. You get
   a personal code; a buyer enters it at checkout; you earn half of that sale.</p>
   </div>
@@ -87,17 +87,17 @@
     <li>
       <a class="name" href="https://crispvideo.app/" rel="nofollow noopener">Crisp</a>
       <span class="what">Video restore and upscale, offline, for Mac and Windows.</span>
-      <span class="price" data-until="2026-12-25T05:00:00Z" data-after="Crisp Pro: $19 once.">Crisp Pro: 50% off, $9.50 until December 24.</span>
+      <span class="price" data-until="2026-12-25T05:00:00Z" data-after="Crisp Pro: 33% off, $12.73 until January 31." data-until-2="2027-02-01T05:00:00Z" data-after-2="Crisp Pro: $19 once.">Crisp Pro: 50% off, $9.50 until December 24.</span>
     </li>
     <li>
       <a class="name" href="https://checkengineseo.com/" rel="nofollow noopener">Check Engine SEO</a>
       <span class="what">A site audit that ranks what it finds wrong in the order to fix it, for Mac and Windows.</span>
-      <span class="price" data-until="2026-12-25T05:00:00Z" data-after="Check Engine SEO: $39 once.">Check Engine SEO: 50% off, $19.50 until December 24.</span>
+      <span class="price" data-until="2026-12-25T05:00:00Z" data-after="Check Engine SEO: 33% off, $26.13 until January 31." data-until-2="2027-02-01T05:00:00Z" data-after-2="Check Engine SEO: $39 once.">Check Engine SEO: 50% off, $19.50 until December 24.</span>
     </li>
     <li>
       <a class="name" href="https://outlier.host/" rel="nofollow noopener">Outlier</a>
       <span class="what">Local AI for Mac, and for Windows with the Nano and Lite models. Models run on your own machine.</span>
-      <span class="price" data-until="2026-12-25T05:00:00Z" data-after="Outlier Pro: $39 once.">Outlier Pro: 50% off, $19.50 until December 24.</span>
+      <span class="price" data-until="2026-12-25T05:00:00Z" data-after="Outlier Pro: 33% off, $26.13 until January 31." data-until-2="2027-02-01T05:00:00Z" data-after-2="Outlier Pro: $39 once.">Outlier Pro: 50% off, $19.50 until December 24.</span>
     </li>
   </ul>
 
@@ -237,7 +237,9 @@
   // reader never sees an ended sale even before the page itself is next edited.
   var now=Date.now();
   [].forEach.call(document.querySelectorAll('[data-until][data-after]'),function(el){
-    if(now>=Date.parse(el.getAttribute('data-until')))el.textContent=el.getAttribute('data-after');
+    var end=el.getAttribute('data-until-2');
+    if(end&&now>=Date.parse(end))el.textContent=el.getAttribute('data-after-2');
+    else if(now>=Date.parse(el.getAttribute('data-until')))el.textContent=el.getAttribute('data-after');
   });
 })();
 </script>

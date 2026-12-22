@@ -20,23 +20,23 @@ Kerr & Company LLC is a Michigan limited liability company in Grand Rapids, Mich
 
 ## On sale
 
-All prices are in US dollars, read from each app's own site and its payment provider on 21 December 2026. These are the regular prices. Until December 24 each app is 50% off, and the Buy buttons on each app's site apply the sale; there is no code to type.
+All prices are in US dollars, read from each app's own site and its payment provider on 21 December 2026. These are the regular prices. Until December 24, 2026 each app is 50% off, and from December 25, 2026 to January 31, 2027 it is 33% off. The Buy buttons on each app's site apply the sale; there is no code to type.
 
 - [Crisp](https://crispvideo.app/): restores and upscales old and low-resolution video, offline, on Mac and Windows. Free to use with a small watermark. $19 once. Requires a Mac with Apple silicon and macOS 14 or later, or 64-bit Windows 10 or 11.
 - [Outlier](https://outlier.host/): a private AI engine that runs the model on your own Mac, even offline. Free to start with the Nano and Lite models. $39 once. Requires a Mac with Apple silicon (M1 or newer) and macOS 15 or later; on 64-bit Windows 10 (22H2) or 11 it runs the Nano and Lite models.
 - [Check Engine SEO](https://checkengineseo.com/): an SEO audit app for Mac and Windows that checks a whole website, including whether AI search can read it, and ranks what to fix first. Free to try. $39 once. Requires a Mac with Apple silicon or Intel and macOS 12 or later, or 64-bit Windows.
-- All three apps: $97 once. The bundle is on each app's pricing page.
+- [Card Lifeboat](https://cardlifeboat.com/): finds deleted photos and files on a memory card or USB stick without writing to it. Free to scan, preview and save 10 files. $29 once. Requires macOS 12 or later, or 64-bit Windows; reading a card directly on Windows is still being tested.
+- [Grid Hound](https://gridhound.app/): plans a land navigation lane with grid and magnetic bearings in mils, and prints it. Free to start. $29 once. Requires a Mac with Apple silicon, or 64-bit Windows.
+- Crisp, Outlier and Check Engine SEO together: $69 once. The bundle is on those three apps' pricing pages.
 
 ## In development
 
 - [BookBreaker](https://bookbreaker.bet/): a sports statistics app for Mac and Windows that shows the game count behind every trend. Statistics only, no betting. No download yet.
 - [AdPlaybook](https://adplaybook.app/): being rebuilt as an AI picture and video ad maker. Not on sale.
 - Study Tin: flashcards for iPhone that open your Anki decks.
-- Grid Hound: offline MGRS maps for land navigation.
 - Bedside Reader: reads your books aloud and exports them as audiobooks.
-- Chart Cottage: turns a photo into a cross-stitch pattern.
-- Card Lifeboat: recovers photos and files from memory cards and USB sticks.
-- Margin Lamp: a private grammar checker for Word.
+- Stitchograph: turns a photo into a cross-stitch pattern.
+- Grammarnest: a private grammar checker for Word.
 
 ## Company record
 
