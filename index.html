@@ -476,12 +476,19 @@
   }
   // A sale line carries its end time in data-until and its later wording in data-after, so a
   // reader never sees an ended sale even before the page itself is next edited.
-  var now=Date.now();
-  [].forEach.call(document.querySelectorAll('[data-until][data-after]'),function(el){
-    var end=el.getAttribute('data-until-2');
-    if(end&&now>=Date.parse(end))el.textContent=el.getAttribute('data-after-2');
-    else if(now>=Date.parse(el.getAttribute('data-until')))el.textContent=el.getAttribute('data-after');
-  });
+  function prices(){
+    var now=Date.now();
+    [].forEach.call(document.querySelectorAll('[data-until][data-after]'),function(el){
+      var end=el.getAttribute('data-until-2'),line='';
+      if(end&&now>=Date.parse(end))line=el.getAttribute('data-after-2');
+      else if(now>=Date.parse(el.getAttribute('data-until')))line=el.getAttribute('data-after');
+      if(line&&el.textContent!==line)el.textContent=line;
+    });
+  }
+  prices();
+  // A tab left open past the end of a sale changes too, without a reload.
+  setInterval(prices,30000);
+  document.addEventListener('visibilitychange',prices);
 })();
 </script>
 </body>
