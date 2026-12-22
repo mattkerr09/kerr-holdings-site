@@ -2,8 +2,8 @@
 
 The company site of **Kerr & Company LLC**, a Michigan limited liability
 company in Grand Rapids. ("Holdings" is only the domain; the legal name is
-Kerr & Company LLC.) It says what the company builds and owns (three apps on
-sale, more in development, and the Built by Kerr trading name), and it carries
+Kerr & Company LLC.) It says what the company builds and owns (five apps on
+sale, more coming, and the Built by Kerr trading name), and it carries
 the company record: the section a customer, a payment processor or a regulator
 reads to establish who they are dealing with, and to reach the document that
 governs whichever product they bought.
@@ -47,7 +47,7 @@ page anyway when it does.
   names, reviews, sales figures or user counts. Prices and requirements come
   from the payment system and the shipped product, never from memory.
 - **Link to policies, never restate them.** Each product's own refund policy
-  or terms is authoritative (all three apps on sale say 30 days, read
+  or terms is authoritative (Crisp, Outlier and Check Engine say 30 days, read
   21 Nov 2026). A summary that drifts from the document it
   summarises is worse than a link.
 - **Mind the three URL shapes.** Crisp and Check Engine use `/legal/<doc>/`,

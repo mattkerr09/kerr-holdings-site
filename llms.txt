@@ -1,6 +1,6 @@
 # Kerr & Company LLC
 
-> Kerr & Company LLC is a software company in Grand Rapids, Michigan, founded and owned by Matthew Kerr. It builds and owns desktop apps you pay for once, that run on your own computer, with no subscription: Crisp, Outlier and Check Engine SEO are on sale, and eight more products are in development.
+> Kerr & Company LLC is a software company in Grand Rapids, Michigan, founded and owned by Matthew Kerr. It builds and owns desktop apps you pay for once, that run on your own computer, with no subscription: Crisp, Outlier, Check Engine SEO, Card Lifeboat and Grid Hound are on sale, with more apps coming next.
 
 Kerr & Company LLC is a Michigan limited liability company in Grand Rapids, Michigan, owned by Matthew Kerr (https://matthewkerr.dev/). It also trades as Built by Kerr for client web work. Contact: matthew@kerrandcompanyholdings.com.
 
@@ -25,14 +25,14 @@ All prices are in US dollars, read from each app's own site and its payment prov
 - [Crisp](https://crispvideo.app/): restores and upscales old and low-resolution video, offline, on Mac and Windows. Free to use with a small watermark. $19 once. Requires a Mac with Apple silicon and macOS 14 or later, or 64-bit Windows 10 or 11.
 - [Outlier](https://outlier.host/): a private AI engine that runs the model on your own Mac, even offline. Free to start with the Nano and Lite models. $39 once. Requires a Mac with Apple silicon (M1 or newer) and macOS 15 or later; on 64-bit Windows 10 (22H2) or 11 it runs the Nano and Lite models.
 - [Check Engine SEO](https://checkengineseo.com/): an SEO audit app for Mac and Windows that checks a whole website, including whether AI search can read it, and ranks what to fix first. Free to try. $39 once. Requires a Mac with Apple silicon or Intel and macOS 12 or later, or 64-bit Windows.
-- [Card Lifeboat](https://cardlifeboat.com/): finds deleted photos and files on a memory card or USB stick without writing to it. Free to scan, preview and save 10 files. $29 once. Requires macOS 12 or later, or 64-bit Windows; reading a card directly on Windows is still being tested.
-- [Grid Hound](https://gridhound.app/): plans a land navigation lane with grid and magnetic bearings in mils, and prints it. Free to start. $29 once. Requires a Mac with Apple silicon, or 64-bit Windows.
+- [Card Lifeboat](https://cardlifeboat.com/): finds deleted photos and files on a memory card or USB stick without writing to it. Free to scan, preview and save 10 files. $29 once. Requires macOS 12 or later, or 64-bit Windows. On Windows, try it free on your card first.
+- [Grid Hound](https://gridhound.app/): plans a land navigation lane with grid and magnetic bearings in mils, and prints it. Free to start. $29 once. Requires a Mac with Apple silicon and macOS 14 or later, or 64-bit Windows.
 - Crisp, Outlier and Check Engine SEO together: $69 once. The bundle is on those three apps' pricing pages.
 
-## In development
+## Coming next
 
-- [BookBreaker](https://bookbreaker.bet/): a sports statistics app for Mac and Windows that shows the game count behind every trend. Statistics only, no betting. No download yet.
-- [AdPlaybook](https://adplaybook.app/): being rebuilt as an AI picture and video ad maker. Not on sale.
+- [BookBreaker](https://bookbreaker.bet/): a sports statistics app for Mac and Windows that shows the game count behind every trend. Statistics only, no betting. Not on sale yet.
+- [AdPlaybook](https://adplaybook.app/): will make picture and video ads from your website. Not on sale yet.
 - Study Tin: flashcards for iPhone that open your Anki decks.
 - Bedside Reader: reads your books aloud and exports them as audiobooks.
 - Stitchograph: turns a photo into a cross-stitch pattern.
@@ -43,7 +43,7 @@ All prices are in US dollars, read from each app's own site and its payment prov
 - [Company facts](https://kerrandcompanyholdings.com/#company): legal name Kerr & Company LLC; a limited liability company, State of Michigan, United States; based in Grand Rapids, Michigan; founder and owner Matthew Kerr; contact matthew@kerrandcompanyholdings.com.
 - [What it publishes](https://kerrandcompanyholdings.com/#publishes): each product is governed by its own terms and privacy policy, and those documents control.
 - [How purchases are processed](https://kerrandcompanyholdings.com/#purchases): Dodo Payments is merchant of record. It takes the payment, is responsible for sales tax and VAT where it applies, and issues the licence key by email; refunds are handled through it within each product's stated window.
-- [A note on the software](https://kerrandcompanyholdings.com/#software): these products use machine-learning models that produce plausible output rather than verified fact. Review the output before you rely on it.
+- [A note on the software](https://kerrandcompanyholdings.com/#software): some of these apps use AI. Check the result before you rely on it.
 - [Legal index](https://kerrandcompanyholdings.com/legal/): site terms, privacy, security, Post Desk terms and saved copies of the product legal pages.
 - [Privacy](https://kerrandcompanyholdings.com/privacy/): this site loads one analytics tool, Plausible, which sets no cookies and stores no personal data. It has no forms.
 
