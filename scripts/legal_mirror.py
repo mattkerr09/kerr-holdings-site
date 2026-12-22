@@ -44,6 +44,18 @@ READ_AGAIN.update({
     filename: DATA / "legal-sources-2026-12-03"
     for filename in ("checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html")
 })
+# 22 Dec 2026 (2026-12-22T08:06:11Z): all eight pages read again. Crisp's terms add the EU AI Act section, its privacy
+# page names our own page counter and "the price check"; Outlier's terms and privacy page say "3 Macs or PCs", no longer
+# write the price, give support@outlier.host, and the privacy page's list of what goes online is rewritten; Check
+# Engine's terms, privacy and refund pages are dated 22 December (shorter history and refund text, new app sizes, the
+# monthly email form). Check Engine's terms now hold a live sale price slot inside the text; it is left out (below).
+READ_AGAIN.update({
+    filename: DATA / "legal-sources-2026-12-22"
+    for filename in (
+        "crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html", "outlier-terms.html", "outlier-privacy.html",
+        "checkengine-terms.html", "checkengine-privacy.html", "checkengine-refunds.html",
+    )
+})
 SITE = "https://kerrandcompanyholdings.com"
 PRODUCTS = {
     "crisp": ("Crisp", ("crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html")),
@@ -70,7 +82,8 @@ ADDRESSES = {
 }
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 # These are product-site navigation, sales boxes, subscription boxes and footers.
-CHROME_CLASSES = {"crumb", "back", "pbox", "cta", "sublist", "foot"}
+# "offer-slot" is the slot the product page's sale script writes the current price into; it is not policy wording.
+CHROME_CLASSES = {"crumb", "back", "pbox", "cta", "sublist", "foot", "offer-slot"}
 DROP_TAGS = {
     "head", "nav", "header", "footer", "script", "style", "form", "button",
     "img", "picture", "svg", "input", "select", "textarea", "iframe",

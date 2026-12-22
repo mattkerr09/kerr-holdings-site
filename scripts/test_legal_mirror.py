@@ -77,6 +77,19 @@ HASHES_1203 = {
     "checkengine-terms.html": "674769258449fcde6d7b384284896b7cdd76d679fa1873fbb898f6c8620f97c4",
     "read-at.txt": "4400b97313a9382f60e7b482941bc296d8d97fe067a0239be54831f73fe51882",
 }
+# 22 Dec 2026 08:06Z: all eight pages had changed; read again (the older copies stay as evidence).
+EVIDENCE_1222 = ROOT / "data/legal-sources-2026-12-22"
+HASHES_1222 = {
+    "checkengine-privacy.html": "499ebb69fbbfe2e5c528dc4dcfadab2c4a6b76ce89d9cbe6a66c3bbd11b1f8e1",
+    "checkengine-refunds.html": "047572efc96dcf8b8308673772acd1b0dd070a2b4361f0fa2a3ec454ebb5801c",
+    "checkengine-terms.html": "a1c849f82f7bd4fef1e5ab9f6f23b3dfecfb797a5cf50663e8b999395ac6d54f",
+    "crisp-privacy.html": "e5e4a03317a8b2586fb456208e4fb80eb215b60e48433463eb074c6bb32e106f",
+    "crisp-refunds.html": "eb79d0e8f4cc41f6684db54f84fd3325f2153ae8483d605bda3211782c221546",
+    "crisp-terms.html": "751a8e061d44138912d6032b45d7656b58865685dde39e5fd9fca85c5c562233",
+    "outlier-privacy.html": "9fa5a9e883affb82ff93e3b59b8d000d6f3b68e8b24b84fc0374fb9072ccd125",
+    "outlier-terms.html": "17640a330426bcf7d24b5ee4a6c7f5f0fe3f0b0a5a822cc697fe55ea8f010166",
+    "read-at.txt": "98fcceb35fd1f34fb8f0748c7cd6311ad01da21bb136c3ec2036579b32f9714d",
+}
 WINDOWS = {
     EVIDENCE: "read between 11 November 2026 at 13:59:48 UTC and 11 November 2026 at 14:00:17 UTC",
     EVIDENCE_21: "read between 21 November 2026 at 21:05:12 UTC and 21 November 2026 at 21:05:14 UTC",
@@ -84,10 +97,13 @@ WINDOWS = {
     EVIDENCE_22: "read between 22 November 2026 at 22:15:22 UTC and 22 November 2026 at 22:15:22 UTC",
     EVIDENCE_22B: "read between 22 November 2026 at 23:27:49 UTC and 22 November 2026 at 23:27:49 UTC",
     EVIDENCE_1203: "read between 3 December 2026 at 09:11:35 UTC and 3 December 2026 at 09:11:35 UTC",
+    EVIDENCE_1222: "read between 22 December 2026 at 08:06:11 UTC and 22 December 2026 at 08:06:12 UTC",
 }
 
 
 def evidence(filename):
+    if filename in HASHES_1222:
+        return EVIDENCE_1222
     if filename == "outlier-privacy.html":
         return EVIDENCE_21B
     if filename == "crisp-privacy.html":
@@ -147,7 +163,7 @@ class Audit(HTMLParser):
         if self.source:
             skipped |= tag in {"header", "footer", "nav"}
             # Only the identified product navigation and sales/subscription chrome.
-            skipped |= bool(classes & {"crumb", "back", "pbox", "cta", "sublist", "foot"})
+            skipped |= bool(classes & {"crumb", "back", "pbox", "cta", "sublist", "foot", "offer-slot"})
             skipped |= "data-founding" in attrs
         if self.authored:
             skipped |= "mirrored-text" in classes
@@ -207,7 +223,7 @@ def assert_words(case, expected, actual, label):
 
 class LegalMirrors(unittest.TestCase):
     def test_evidence_unchanged(self):
-        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22), (EVIDENCE_22B, HASHES_22B), (EVIDENCE_1203, HASHES_1203)]:
+        for folder, hashes in [(EVIDENCE, HASHES), (EVIDENCE_21, HASHES_21), (EVIDENCE_21B, HASHES_21B), (EVIDENCE_22, HASHES_22), (EVIDENCE_22B, HASHES_22B), (EVIDENCE_1203, HASHES_1203), (EVIDENCE_1222, HASHES_1222)]:
             self.assertEqual({p.name for p in folder.iterdir()}, set(hashes))
             for filename, digest in hashes.items():
                 with self.subTest(folder=folder.name, source=filename):
@@ -393,6 +409,15 @@ class LegalMirrors(unittest.TestCase):
         for a in Audit(html).links:
             self.assertEqual("nofollow" in a.get("rel", "").split(), is_kerr(a["href"]))
         self.assertNotRegex(html, r"<(script|form|button|img)\b")
+
+    def test_leaves_out_the_sale_price_slot(self):
+        source = ('<main><nav><a href="/">Menu</a></nav><article><h2>What it costs</h2><p><span class="offer-slot">'
+                  '<span data-offer-copy="sentence">50% off, only $19.50 until December 24.</span></span> Not a '
+                  'subscription.</p></article><footer>Foot</footer><script>no()</script></main>')
+        html = mirror.mirror_node(mirror.Tree(source).root, "https://checkengineseo.com/legal/terms/")
+        self.assertEqual(Audit(html).text, "What it costs Not a subscription.")
+        page = (ROOT / "legal/check-engine/index.html").read_text(encoding="utf-8")
+        self.assertNotRegex(page, r"(?i)% off|until December|\$\d+\.\d\d")
 
     def test_company_links_and_other_rel_tokens(self):
         for href in ["/privacy/", "#main", "https://kerrandcompanyholdings.com/legal/"]:
