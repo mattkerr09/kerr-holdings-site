@@ -57,7 +57,16 @@ KERR_DOMAINS = {
     "builtbykerr.com", "matthewkerr.dev", "adplaybook.app", "kerrco.workers.dev",
     "bedsidereader.com", "studytin.com", "gridhound.app", "grammarnest.com",
     "cardlifeboat.com", "counttwice.app", "mindtheminutes.com",
-    "stitchograph.com", "bookbreaker.bet",
+    "stitchograph.com", "bookbreaker.bet", "cookbookgoat.com", "pictureoutliner.com",
+    "neverexpireqr.app", "chatterjabber.com", "cuelantern.com", "billloft.com",
+    "filetranslator.app", "voicesweep.com",
+}
+# Pages the copied text sends a reader to. Their links are plain text here, so the source note gives the address.
+ADDRESSES = {
+    "checkengine-terms.html": "Contact page: checkengineseo.com/contact/.",
+    "checkengine-privacy.html": ("Contact page: checkengineseo.com/contact/. "
+                                 "Chrome extension page: checkengineseo.com/legal/chrome-extension/."),
+    "checkengine-refunds.html": "Contact page: checkengineseo.com/contact/.",
 }
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 # These are product-site navigation, sales boxes, subscription boxes and footers.
@@ -241,24 +250,26 @@ def one_product_link(html, slug):
         same_text = match[2].strip() == href
         return f'<a href="#{copy}">{match[2]}</a>' if copy and not same_text else match[2]
 
-    return re.sub(r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>(.*?)</a>', link, html, flags=re.S)
+    return re.sub(r'<a\b[^>]*?\shref="([^"]*)"[^>]*>(.*?)</a>', link, html, flags=re.S)
 
 
 def mirror_body(slug):
     name, files = PRODUCTS[slug]
     coverage = "terms and privacy policy" if slug == "outlier" else "terms, privacy policy and refund policy"
-    intro = (f"This page mirrors {name}'s {coverage}. Links to other {name} pages are plain text here; "
-             "they work on the product's own page.")
+    links = (f"Links to other {name} pages are plain text here." if slug == "outlier" else
+             f"Links between these policies go to the copies on this page. Links to other {name} pages are plain text.")
+    intro = f"This page mirrors {name}'s {coverage}. {links}"
     parts = []
     for filename in files:
         info = source_info(filename)
         tree = Tree(info["html"]).root
         if sum(n.tag == "h1" for n in nodes(tree)) != 1:
             raise ValueError(f"Expected one legal title: {filename}")
+        address = " " + ADDRESSES[filename] if filename in ADDRESSES else ""
         parts.append(
             f'<section id="{section_id(filename)}" data-source="{filename}">\n'
             f'<p class="source">Mirrored from <a href="{info["url"]}" rel="nofollow noopener">'
-            f'{info["url"]}</a>, {read_window(info)}. {GOVERNS}</p>\n'
+            f'{info["url"]}</a>, {read_window(info)}. {GOVERNS}{address}</p>\n'
             f'<div class="mirrored-text">{mirror_node(tree, info["url"])}</div>\n'
             '</section>'
         )

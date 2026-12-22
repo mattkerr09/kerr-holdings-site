@@ -101,7 +101,10 @@ def evidence(filename):
 DOMAINS = {
     "crispvideo.app", "outlier.host", "checkengineseo.com", "docketseo.app",
     "matthewkerr.dev", "builtbykerr.com",
-    "adplaybook.app", "kerrco.workers.dev",
+    "adplaybook.app", "kerrco.workers.dev", "bedsidereader.com", "studytin.com", "gridhound.app",
+    "grammarnest.com", "cardlifeboat.com", "counttwice.app", "mindtheminutes.com", "stitchograph.com",
+    "bookbreaker.bet", "cookbookgoat.com", "pictureoutliner.com", "neverexpireqr.app", "chatterjabber.com",
+    "cuelantern.com", "billloft.com", "filetranslator.app", "voicesweep.com",
 }
 SOURCE_FILES = {
     "crisp": ["crisp-terms.html", "crisp-privacy.html", "crisp-refunds.html"],
@@ -306,6 +309,24 @@ class LegalMirrors(unittest.TestCase):
             head = html.split("</head>")[0]
             self.assertNotRegex(head, "[\u2013\u2014]")
             self.assertNotRegex(head, r"(?i)Black Friday|% off|half price|\bbuy\b|\$\d")
+
+    def test_one_product_link(self):
+        first = '<a href="https://crispvideo.app/legal/terms/">https://crispvideo.app/legal/terms/</a>'
+        cases = {
+            '<a href="https://crispvideo.app/legal/privacy/"><b>privacy</b></a>': '<a href="#copy-privacy"><b>privacy</b></a>',
+            '<a href="https://crispvideo.app/legal/refunds/#x">refunds</a>': '<a href="#copy-refunds">refunds</a>',
+            '<a href="https://crispvideo.app/contact/">contact</a>': "contact",
+            '<a href="https://billloft.com/">Bill Loft</a>': "Bill Loft",
+        }
+        same = ('<a href="https://dodopayments.com/">Dodo</a>', '<a href="mailto:a@b.co">mail</a>', '<a href="/terms/">t</a>',
+                '<abbr title="x">y</abbr>', '<a id="top"></a>', '<a data-href="https://outlier.host/" href="/a/">a</a>')
+        for before, after in [*cases.items(), *((text, text) for text in same)]:
+            self.assertEqual(mirror.one_product_link(first + before, "crisp"), first + after)
+
+    def test_check_engine_copies_give_the_contact_address(self):
+        html = (ROOT / "legal/check-engine/index.html").read_text(encoding="utf-8")
+        notes = re.findall(r'<p class="source">.*?</p>', html)
+        self.assertEqual(["checkengineseo.com/contact/" in note for note in notes], [True] * 3)
 
     def test_index_text(self):
         html = (ROOT / "legal/index.html").read_text(encoding="utf-8")
