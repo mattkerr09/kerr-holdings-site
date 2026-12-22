@@ -4,7 +4,7 @@
 import argparse
 from dataclasses import dataclass, field
 from datetime import datetime
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -219,10 +219,36 @@ def company_line():
     return paragraph.children[0].split(". ", 1)[0] + "."
 
 
+def section_id(filename):
+    return "copy-" + Path(filename).stem.split("-", 1)[1]
+
+
+def one_product_link(html, slug):
+    """Our sites may link to one another once per page (search engines read more as a link scheme). The first link,
+    to the product's own page, stays. A link to a policy copied on this page goes to that copy; the rest are text."""
+    copies = {source_info(filename)["url"].rstrip("/"): section_id(filename) for filename in PRODUCTS[slug][1]}
+    kept = []
+
+    def link(match):
+        href = unescape(match[1])
+        if not is_kerr_link(href, SITE + "/"):
+            return match[0]
+        # Only the page's opening source link may stay; the shell above it names no other site of ours.
+        if not kept:
+            kept.append(href)
+            return match[0]
+        copy = copies.get(href.split("#")[0].rstrip("/"))
+        same_text = match[2].strip() == href
+        return f'<a href="#{copy}">{match[2]}</a>' if copy and not same_text else match[2]
+
+    return re.sub(r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>(.*?)</a>', link, html, flags=re.S)
+
+
 def mirror_body(slug):
     name, files = PRODUCTS[slug]
     coverage = "terms and privacy policy" if slug == "outlier" else "terms, privacy policy and refund policy"
-    intro = f"This page mirrors {name}'s {coverage}."
+    intro = (f"This page mirrors {name}'s {coverage}. Links to other {name} pages are plain text here; "
+             "they work on the product's own page.")
     parts = []
     for filename in files:
         info = source_info(filename)
@@ -230,7 +256,7 @@ def mirror_body(slug):
         if sum(n.tag == "h1" for n in nodes(tree)) != 1:
             raise ValueError(f"Expected one legal title: {filename}")
         parts.append(
-            f'<section data-source="{filename}">\n'
+            f'<section id="{section_id(filename)}" data-source="{filename}">\n'
             f'<p class="source">Mirrored from <a href="{info["url"]}" rel="nofollow noopener">'
             f'{info["url"]}</a>, {read_window(info)}. {GOVERNS}</p>\n'
             f'<div class="mirrored-text">{mirror_node(tree, info["url"])}</div>\n'
@@ -314,10 +340,10 @@ def build_pages():
     )}
     for slug, (name, _) in PRODUCTS.items():
         intro, content = mirror_body(slug)
-        pages[f"legal/{slug}/index.html"] = page(
+        pages[f"legal/{slug}/index.html"] = one_product_link(page(
             f"{name} legal mirror", f"A saved copy of {name}'s legal pages.",
             f"/legal/{slug}/", intro, content, nested=True,
-        )
+        ), slug)
     return pages
 
 

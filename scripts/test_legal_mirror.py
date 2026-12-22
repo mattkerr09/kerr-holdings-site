@@ -213,7 +213,7 @@ class LegalMirrors(unittest.TestCase):
     def test_words_structure_links_and_provenance(self):
         for slug, filenames in SOURCE_FILES.items():
             html = (ROOT / f"legal/{slug}/index.html").read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r'<section data-source="([^"]+)"', html), filenames)
+            self.assertEqual(re.findall(r'<section id="[^"]+" data-source="([^"]+)"', html), filenames)
             page_en = page_em = 0
             for filename in filenames:
                 with self.subTest(page=slug, source=filename):
@@ -229,7 +229,13 @@ class LegalMirrors(unittest.TestCase):
                     ).groups()
                     source_links = [link["href"] if link["href"].startswith("mailto:")
                                     else urljoin(source_url, link["href"]) for link in expected.links]
-                    self.assertEqual([a["href"] for a in actual.links], source_links)
+                    # Our sites may link to one another once per page (22 Dec 2026), and the source line has that link.
+                    # So a link to a policy copied on this page goes to its copy, and other links to our sites are text.
+                    copies = {re.search(r"source: (\S+) ;", (evidence(f) / f).read_text(encoding="utf-8"))[1].rstrip("/"):
+                              "#copy-" + f[:-5].split("-")[1] for f in filenames}
+                    expected_links = [copies.get(href.split("#")[0].rstrip("/")) if is_kerr(href) else href
+                                      for href in source_links]
+                    self.assertEqual([a["href"] for a in actual.links], [href for href in expected_links if href])
                     attribution = Audit(html, filename=filename, attribution=True)
                     self.assertIn("Mirrored from " + source_url, attribution.text)
                     self.assertIn(WINDOWS[evidence(filename)], attribution.text)
@@ -274,7 +280,14 @@ class LegalMirrors(unittest.TestCase):
             print(f"{route} link pairs (host, nofollow):")
             for (host, nofollow), count in sorted(pairs.items()):
                 print(f"  ({host}, {nofollow}): {count}")
-            self.assertEqual(shell_anchors(html), shell_anchors(shell), route)
+            sisters = [link["href"] for link in audit.links if is_kerr(link["href"])]
+            anchors = shell_anchors(shell)
+            if slug:
+                self.assertEqual(len(sisters), 1, (route, sisters))
+                anchors = [a for a in anchors if "https://matthewkerr.dev/" not in a]
+            self.assertEqual(shell_anchors(html), anchors, route)
+            for target in re.findall(r'href="#(copy-[^"]+)"', html):
+                self.assertEqual(html.count(f'id="{target}"'), 1, (route, target))
             robots = re.findall(r'<meta name="robots" content="([^"]+)">', html)
             self.assertEqual(robots, ["index,follow"])
             self.assertIn(f'<link rel="canonical" href="{mirror.SITE + route}">', html)
