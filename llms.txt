@@ -31,8 +31,8 @@ All prices are in US dollars, read from each app's own site and its payment prov
 
 ## Coming next
 
-- [BookBreaker](https://bookbreaker.bet/): a sports statistics app for Mac and Windows that shows the game count behind every trend. Statistics only, no betting. Not on sale yet.
-- [AdPlaybook](https://adplaybook.app/): will make picture and video ads from your website. Not on sale yet.
+- BookBreaker: a sports statistics app for Mac and Windows that shows the game count behind every trend. Statistics only, no betting. Not on sale yet.
+- AdPlaybook: will make picture and video ads from your website. Not on sale yet.
 - Study Tin: flashcards for iPhone that open your Anki decks.
 - Bedside Reader: reads your books aloud and exports them as audiobooks.
 - Stitchograph: turns a photo into a cross-stitch pattern.
@@ -57,8 +57,6 @@ All prices are in US dollars, read from each app's own site and its payment prov
 - [Check Engine SEO terms](https://checkengineseo.com/legal/terms/)
 - [Check Engine SEO privacy](https://checkengineseo.com/legal/privacy/)
 - [Check Engine SEO refunds](https://checkengineseo.com/legal/refunds/)
-- [AdPlaybook terms](https://adplaybook.app/terms/)
-- [AdPlaybook privacy](https://adplaybook.app/privacy/)
 - [Built by Kerr terms](https://builtbykerr.com/legal/terms.html)
 - [Built by Kerr privacy](https://builtbykerr.com/legal/privacy.html)
 
